@@ -168,7 +168,9 @@
 
 </div>
 
- 
+</article>
+</section>
+
 <!-- End of Dashboard Stats -->
 
 <section class="section" id="homeQuizSection">
@@ -281,6 +283,709 @@
 
 </section>
 
+<!-- DISCUSSION FORUM -->
+<section class="section" id="discussionForumSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">LEARN • SHARE • DISCUSS</p>
+      <h2>💬 Discussion Forum</h2>
+      <p>Connect with students, share knowledge and discuss ideas!</p>
+    </div>
+  </div>
+
+  <!-- CREATE POST -->
+  <div class="community-card">
+
+    <h3>📝 Start a Discussion</h3>
+
+    <input
+      type="text"
+      id="discussionTitle"
+      placeholder="Enter discussion title"
+      maxlength="150"
+    >
+
+    <textarea
+      id="discussionContent"
+      placeholder="Share your thoughts or ask a question..."
+      rows="5"
+    ></textarea>
+
+    <select id="discussionCategory">
+      <option value="General">General</option>
+      <option value="Programming">Programming</option>
+      <option value="Examinations">Examinations</option>
+      <option value="Career">Career & Jobs</option>
+      <option value="Learning">Learning Resources</option>
+    </select>
+
+    <button class="primary-btn" id="createDiscussionBtn">
+      ➕ Publish Discussion
+    </button>
+
+  </div>
+
+  <!-- DISCUSSION POSTS -->
+  <div class="section-heading">
+    <h3>🌟 Recent Discussions</h3>
+  </div>
+
+  <div id="discussionPosts">
+    <p>Loading discussions...</p>
+  </div>
+
+  <button class="secondary-btn" id="backFromDiscussionBtn">
+    ← Back to Home
+  </button>
+
+</section>
+
+<!-- AI LEARNING HUB -->
+<section class="section" id="smartAssistantSection">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL AI STUDY SPACE</p>
+      <h2>🤖 AI Learning Hub</h2>
+      <p>Explore AI-powered tools to learn, practice and grow!</p>
+    </div>
+  </div>
+
+  <div class="assistant-container">
+
+    <div class="assistant-welcome">
+      <h3>👋 Welcome to QuizConnect AI Hub!</h3>
+      <p>Your learning journey just got smarter. Access ChatGPT for explanations, coding assistance, study guidance and exam preparation.</p>
+    </div>
+
+    <div class="ai-hub-card">
+      <div class="ai-hub-icon">🤖</div>
+      <h2>ChatGPT</h2>
+      <p>Ask questions, understand difficult concepts, debug code and prepare for examinations with ChatGPT.</p>
+
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="ai-hub-button">
+        Open ChatGPT ↗
+      </a>
+
+      <p class="ai-hub-note">Opens the official ChatGPT website in a new tab.</p>
+    </div>
+
+    <div class="ai-hub-features">
+      <div class="ai-feature-card">
+        <span>📚</span>
+        <h3>Concept Learning</h3>
+        <p>Understand difficult topics with simple explanations.</p>
+      </div>
+
+      <div class="ai-feature-card">
+        <span>💻</span>
+        <h3>Coding Assistance</h3>
+        <p>Get help understanding code and fixing errors.</p>
+      </div>
+
+      <div class="ai-feature-card">
+        <span>📝</span>
+        <h3>Exam Preparation</h3>
+        <p>Practice questions and prepare for examinations.</p>
+      </div>
+
+      <div class="ai-feature-card">
+        <span>🎯</span>
+        <h3>Study Guidance</h3>
+        <p>Explore learning strategies and improve your skills.</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- ADMIN DASHBOARD -->
+<section class="section" id="adminDashboardSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">PLATFORM CONTROL CENTER</p>
+      <h2>🛡️ QuizConnect Admin Dashboard</h2>
+      <p>Manage and monitor the QuizConnect platform.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <h3>👋 Welcome, Administrator!</h3>
+    <p>Manage students, quizzes, examinations, discussions and startups from one place.</p>
+  </div>
+
+  <!-- EXISTING PLATFORM MANAGEMENT -->
+  <div class="section-heading">
+    <h3>📊 Platform Management</h3>
+  </div>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>👥 User Management</h3>
+      <p>View registered students and their platform activity.</p>
+      <button class="primary-btn" id="adminUsersBtn">Manage Users</button>
+    </article>
+
+    <article class="community-card">
+      <h3>📝 Quiz Management</h3>
+      <p>Monitor quiz activity and results.</p>
+      <button class="primary-btn" id="adminQuizzesBtn">Manage Quizzes</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🎓 Examination Management</h3>
+      <p>Monitor examinations and student performance.</p>
+      <button class="primary-btn" id="adminExamsBtn">Manage Exams</button>
+    </article>
+
+    <article class="community-card">
+      <h3>💬 Discussion Management</h3>
+      <p>Review and moderate community discussions.</p>
+      <button class="primary-btn" id="adminDiscussionsBtn">Manage Discussions</button>
+    </article>
+
+   <article class="community-card">
+    <h3>🚀 Startup Management</h3>
+    <p>Monitor registered startups and recruitment activities.</p>
+    <button type="button" class="primary-btn" id="adminStartupsBtn">
+        Manage Startups
+    </button>
+</article>
+<article class="community-card">
+    <h3>📋 Application Management</h3>
+    <p>View and manage startup and internship applications.</p>
+    <button class="primary-btn" id="adminApplicationsBtn">
+        Manage Applications
+    </button>
+</article>
+    <article class="community-card">
+      <h3>📈 Platform Analytics</h3>
+      <p>View overall QuizConnect platform statistics.</p>
+      <button class="primary-btn" id="adminAnalyticsBtn">View Analytics</button>
+    </article>
+
+  </div>
+
+
+  <!-- NEW ADVANCED ADMIN TOOLS -->
+  <div class="section-heading" style="margin-top: 35px;">
+    <div>
+      <p class="eyebrow">ADVANCED PLATFORM CONTROL</p>
+      <h3>⚙️ Advanced Admin Tools</h3>
+      <p>Access additional tools to improve platform management and monitoring.</p>
+    </div>
+  </div>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>🔍 Search & Filtering</h3>
+      <p>Quickly search and filter students, quiz results, examinations and startups.</p>
+      <button class="primary-btn" id="adminSearchBtn">
+        Search & Filter
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>📥 CSV/PDF Export</h3>
+      <p>Download student records, quiz results and examination performance reports.</p>
+      <button class="primary-btn" id="adminExportBtn">
+        Export Reports
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>📊 Advanced Analytics & Charts</h3>
+      <p>Explore platform performance through interactive charts and graphical reports.</p>
+      <button class="primary-btn" id="adminChartsBtn">
+        View Advanced Analytics
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>📄 Pagination Management</h3>
+      <p>Navigate large student, quiz and examination records page by page.</p>
+      <button class="primary-btn" id="adminPaginationBtn">
+        Manage Records
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>📧 Email Notifications</h3>
+      <p>Manage notifications for startup applications and recruitment updates.</p>
+      <button class="primary-btn" id="adminNotificationsBtn">
+        Manage Notifications
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>🛡️ Admin Activity Logs</h3>
+      <p>Track administrative actions, activities and important platform changes.</p>
+      <button class="primary-btn" id="adminActivityLogsBtn">
+        View Activity Logs
+      </button>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromAdminBtn">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- ADMIN USER MANAGEMENT -->
+<section class="section" id="adminUsersSection" hidden>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>👥 User Management</h2>
+            <p>View registered QuizConnect students and their profiles.</p>
+        </div>
+    </div>
+
+    <div class="community-card">
+        <h3>📊 Total Registered Students</h3>
+        <h2 id="adminTotalUsers">0</h2>
+    </div>
+
+    <div class="community-card" style="overflow-x:auto;">
+        <h3>👨‍🎓 Registered Students</h3>
+
+        <p id="adminUsersMessage">Loading students...</p>
+
+        <table style="width:100%; border-collapse:collapse; min-width:850px;">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Education</th>
+                    <th>Study Year</th>
+                    <th>Career Interest</th>
+                    <th>Career Goal</th>
+                    <th>Skill Level</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminUsersTableBody"></tbody>
+        </table>
+    </div>
+
+    <button class="secondary-btn" id="backToAdminDashboardBtn">
+        ← Back to Admin Dashboard
+    </button>
+
+</section>
+<!-- ADMIN QUIZ MANAGEMENT -->
+<section class="section" id="adminQuizzesSection" hidden>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>📝 Quiz Management</h2>
+            <p>Monitor student quiz attempts and scores.</p>
+        </div>
+    </div>
+    <div class="community-card">
+        <h3>Total Quiz Attempts: <span id="adminQuizCount">0</span></h3>
+        <div id="adminQuizMessage">Loading quiz results...</div>
+        <div id="adminQuizTable"></div>
+    </div>
+    <button class="secondary-btn" id="backFromAdminQuizzes">← Back to Admin Dashboard</button>
+</section>
+
+<!-- ADMIN EXAMINATION MANAGEMENT -->
+<section class="section" id="adminExamsSection" hidden>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>🎓 Examination Management</h2>
+            <p>Monitor examination results and student performance.</p>
+        </div>
+    </div>
+    <div class="community-card">
+        <h3>Total Examination Attempts: <span id="adminExamCount">0</span></h3>
+        <div id="adminExamMessage">Loading examination results...</div>
+        <div id="adminExamTable"></div>
+    </div>
+    <button class="secondary-btn" id="backFromAdminExams">← Back to Admin Dashboard</button>
+</section>
+
+<!-- ADMIN DISCUSSION MANAGEMENT -->
+<section class="section" id="adminDiscussionsSection" hidden>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>💬 Discussion Management</h2>
+            <p>Review and moderate student discussions.</p>
+        </div>
+    </div>
+    <div id="adminDiscussionList">Loading discussions...</div>
+    <button class="secondary-btn" id="backFromAdminDiscussions">← Back to Admin Dashboard</button>
+</section>
+
+<!-- ADMIN STARTUP MANAGEMENT -->
+<section class="section" id="adminStartupsSection" hidden>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>🚀 Startup Management</h2>
+            <p>Monitor registered startups and recruitment activities.</p>
+        </div>
+    </div>
+    <div id="adminStartupList">Loading startups...</div>
+    <button class="secondary-btn" id="backFromAdminStartups">← Back to Admin Dashboard</button>
+</section>
+<!-- ADMIN APPLICATION MANAGEMENT -->
+<section class="section" id="adminApplicationsSection" hidden>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>📋 Application Management</h2>
+            <p>Manage startup and internship applications.</p>
+        </div>
+    </div>
+
+    <h3>🚀 Startup Applications</h3>
+    <div id="adminStartupApplicationsList">
+        Loading startup applications...
+    </div>
+
+    <h3>💼 Internship Applications</h3>
+    <div id="adminInternshipApplicationsList">
+        Loading internship applications...
+    </div>
+
+    <button class="secondary-btn" id="backFromAdminApplications">
+        ← Back to Admin Dashboard
+    </button>
+
+</section>
+<!-- ADMIN PLATFORM ANALYTICS -->
+<section class="section" id="adminAnalyticsSection" hidden>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>📈 Platform Analytics</h2>
+            <p>Overall QuizConnect platform statistics.</p>
+        </div>
+    </div>
+    <div class="community-grid" id="adminAnalyticsCards">
+        <p>Loading platform analytics...</p>
+    </div>
+    <button class="secondary-btn" id="backFromAdminAnalytics">← Back to Admin Dashboard</button>
+</section>
+
+<!-- ADMIN SEARCH & FILTERING -->
+<section class="section" id="adminSearchSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ADVANCED ADMIN TOOLS</p>
+      <h2>🔍 Admin Search & Filtering</h2>
+      <p>Search and filter platform records easily.</p>
+    </div>
+  </div>
+
+  <!-- STUDENT SEARCH -->
+  <div class="community-card">
+    <h3>👥 Student Search & Filters</h3>
+
+    <input type="text" id="adminStudentSearch"
+      placeholder="Search students by name...">
+
+    <select id="adminStudentYearFilter">
+      <option value="">All Study Years</option>
+      <option value="1st Year">1st Year</option>
+      <option value="2nd Year">2nd Year</option>
+      <option value="3rd Year">3rd Year</option>
+      <option value="4th Year">4th Year</option>
+    </select>
+
+    <input type="text" id="adminStudentEducationFilter"
+      placeholder="Filter by education...">
+
+    <div id="adminStudentSearchResults"></div>
+  </div>
+
+  <!-- QUIZ SEARCH -->
+  <div class="community-card">
+    <h3>📝 Quiz Results Search & Filters</h3>
+
+    <input type="text" id="adminQuizSearch"
+      placeholder="Search by student name or quiz...">
+
+    <input type="number" id="adminQuizScoreFilter"
+      placeholder="Minimum percentage (0–100)" min="0" max="100">
+
+    <div id="adminQuizSearchResults"></div>
+  </div>
+
+  <!-- EXAM SEARCH -->
+  <div class="community-card">
+    <h3>🎓 Examination Search & Filters</h3>
+
+    <input type="text" id="adminExamSearch"
+      placeholder="Search by student name or examination...">
+
+    <input type="number" id="adminExamScoreFilter"
+      placeholder="Minimum percentage (0–100)" min="0" max="100">
+
+    <div id="adminExamSearchResults"></div>
+  </div>
+
+  <!-- STARTUP SEARCH -->
+  <div class="community-card">
+    <h3>🚀 Startup Search & Filters</h3>
+
+    <input type="text" id="adminStartupSearch"
+      placeholder="Search by company name...">
+
+    <input type="text" id="adminStartupIndustryFilter"
+      placeholder="Filter by industry...">
+
+    <input type="text" id="adminStartupLocationFilter"
+      placeholder="Filter by location...">
+
+    <div id="adminStartupSearchResults"></div>
+  </div>
+
+  <button class="secondary-btn" id="backFromAdminSearch">
+    ← Back to Management Hub
+  </button>
+
+</section>
+<!-- ================================= -->
+<!-- ADMIN CSV/PDF EXPORT -->
+<!-- ================================= -->
+
+<section class="section" id="adminExportSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ADVANCED ADMIN TOOLS</p>
+      <h2>📥 CSV/PDF Export</h2>
+      <p>Download platform records and performance reports.</p>
+    </div>
+  </div>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>👥 Student Records</h3>
+      <button class="primary-btn" id="exportStudentsCSV">Download Students CSV</button>
+      <button class="secondary-btn" id="exportStudentsPDF">Download Students PDF</button>
+    </article>
+
+    <article class="community-card">
+      <h3>📝 Quiz Results</h3>
+      <button class="primary-btn" id="exportQuizzesCSV">Download Quiz Results CSV</button>
+      <button class="secondary-btn" id="exportQuizzesPDF">Download Quiz Results PDF</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🎓 Examination Results</h3>
+      <button class="primary-btn" id="exportExamsCSV">Download Exam Results CSV</button>
+      <button class="secondary-btn" id="exportExamsPDF">Download Exam Results PDF</button>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromAdminExport">← Back to Admin Dashboard</button>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ADMIN ADVANCED ANALYTICS -->
+<!-- ================================= -->
+
+<section class="section" id="adminChartsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ADVANCED ADMIN TOOLS</p>
+      <h2>📊 Advanced Analytics & Charts</h2>
+      <p>Visualize QuizConnect platform performance.</p>
+    </div>
+  </div>
+
+  <div class="community-grid" id="adminAdvancedAnalyticsCards">
+    <p>Loading analytics...</p>
+  </div>
+
+<div class="community-card" style="height: 400px; padding: 20px;">
+  <canvas id="adminPerformanceChart"></canvas>
+</div>
+
+  <button class="secondary-btn" id="backFromAdminCharts">← Back to Admin Dashboard</button>
+
+</section>
+
+
+<!-- ADMIN PAGINATION -->
+<section class="section" id="adminPaginationSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ADVANCED ADMIN TOOLS</p>
+      <h2>📄 Pagination Management</h2>
+      <p>Browse platform records page by page.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <h3>👥 Student Records</h3>
+    <div id="adminPaginatedStudents">Loading students...</div>
+    <div class="pagination-controls">
+      <button class="secondary-btn" id="studentPrevPage">Previous</button>
+      <span id="studentPageInfo">Page 1</span>
+      <button class="secondary-btn" id="studentNextPage">Next</button>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <h3>📝 Quiz Results</h3>
+    <div id="adminPaginatedQuizzes">Loading quizzes...</div>
+    <div class="pagination-controls">
+      <button class="secondary-btn" id="quizPrevPage">Previous</button>
+      <span id="quizPageInfo">Page 1</span>
+      <button class="secondary-btn" id="quizNextPage">Next</button>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <h3>🎓 Examination Results</h3>
+    <div id="adminPaginatedExams">Loading examinations...</div>
+    <div class="pagination-controls">
+      <button class="secondary-btn" id="examPrevPage">Previous</button>
+      <span id="examPageInfo">Page 1</span>
+      <button class="secondary-btn" id="examNextPage">Next</button>
+    </div>
+  </div>
+
+  <button class="secondary-btn" id="backFromAdminPagination">
+    ← Back to Admin Dashboard
+  </button>
+
+</section>
+
+
+<!-- ADMIN EMAIL NOTIFICATIONS -->
+<section class="section" id="adminNotificationsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ADVANCED ADMIN TOOLS</p>
+      <h2>📧 Email Notifications</h2>
+      <p>Manage startup application and recruitment notifications.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <h3>📨 Notification Management</h3>
+
+    <button class="primary-btn" id="sendPendingAdminEmails">
+      Send Pending Emails
+    </button>
+
+    <button class="secondary-btn" id="refreshAdminNotifications">
+      Refresh Notifications
+    </button>
+
+    <div id="adminNotificationList">
+      Loading notifications...
+    </div>
+  </div>
+
+  <button class="secondary-btn" id="backFromAdminNotifications">
+    ← Back to Admin Dashboard
+  </button>
+
+</section>
+
+
+<!-- ADMIN ACTIVITY LOGS -->
+<section class="section" id="adminActivityLogsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ADVANCED ADMIN TOOLS</p>
+      <h2>🛡️ Admin Activity Logs</h2>
+      <p>Monitor and track important administrative activities.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+
+    <h3>📋 Recent Administrative Activities</h3>
+
+    <!-- SEARCH -->
+    <input
+      type="text"
+      id="activityLogSearch"
+      placeholder="Search actions, details or target ID..."
+    >
+
+    <!-- FILTERS -->
+    <div class="activity-log-filters">
+
+      <select id="activityLogStatusFilter">
+        <option value="">All Statuses</option>
+        <option value="SUCCESS">Success</option>
+        <option value="FAILED">Failed</option>
+      </select>
+
+      <select id="activityLogTargetFilter">
+        <option value="">All Target Types</option>
+        <option value="Student">Student</option>
+        <option value="Quiz">Quiz</option>
+        <option value="Examination">Examination</option>
+        <option value="Discussion">Discussion</option>
+        <option value="Startup">Startup</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <input
+        type="date"
+        id="activityLogDateFrom"
+        title="From date"
+      >
+
+      <input
+        type="date"
+        id="activityLogDateTo"
+        title="To date"
+      >
+
+    </div>
+
+    <button class="primary-btn" id="refreshAdminActivityLogs">
+      🔄 Refresh Activity Logs
+    </button>
+
+    <button class="secondary-btn" id="clearActivityLogFilters">
+      Clear Filters
+    </button>
+
+    <!-- ACTIVITY COUNT -->
+    <p id="activityLogCount">Loading activity logs...</p>
+
+    <!-- ACTIVITY RECORDS -->
+    <div id="adminActivityLogsList">
+      Loading activity logs...
+    </div>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromAdminActivityLogs">
+    ← Back to Admin Dashboard
+  </button>
+
+</section>
 <!-- STUDENT COMMUNITY -->
 <section class="section" id="communitySection" hidden>
 
@@ -376,7 +1081,15 @@
 <button class="secondary-btn" id="placementHubBtn">
   🚀 Startup & Placement Hub
 </button>
-
+<button class="secondary-btn" id="aiLearningHubBtn">
+  🤖 AI Learning Hub
+</button>
+<button class="secondary-btn" id="discussionForumBtn">
+  💬 Discussion Forum
+</button>
+<button class="secondary-btn" id="adminDashboardBtn" hidden>
+  🛡️ Admin Dashboard
+</button>
 <!-- CODING PLAYGROUND -->
 <article class="community-card">
   <h3>💻 Coding Playground</h3>
@@ -1860,6 +2573,7 @@
   </button>
 
 </section>
+
 <!-- STUDENT DEVELOPMENT JOURNEY -->
 
 <section class="section" id="studentJourneySection" hidden>
@@ -3111,6 +3825,8 @@
   <footer>QuizConnect · Learn at your own pace.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

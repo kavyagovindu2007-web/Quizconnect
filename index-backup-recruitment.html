@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizConnect | Online Examination</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+
+  <a class="brand" href="#">
+    <img
+      src="quizconnect-logo.png"
+      alt="QuizConnect Logo"
+      class="brand-logo"
+    >
+  </a>
+
+  <span class="tagline">Learn. Play. Improve.</span>
+
+</header>
+  <!-- LOGIN AND SIGNUP SECTION -->
+<section class="auth-section" id="authSection">
+
+  <div class="auth-card">
+    <h2>Welcome to QuizConnect! 👋</h2>
+    <p>Sign in or create an account to start learning.</p>
+
+    <div class="auth-form">
+      <input
+        type="text"
+        id="signupName"
+        placeholder="Enter your full name"
+      >
+
+      <input
+        type="email"
+        id="authEmail"
+        placeholder="Enter your email"
+      >
+
+      <input
+        type="password"
+        id="authPassword"
+        placeholder="Enter your password"
+      >
+
+      <button class="primary-btn" id="signupBtn">
+        Create Account
+      </button>
+
+      <button class="secondary-btn" id="loginBtn">
+        Login
+      </button>
+
+      <p id="authMessage"></p>
+    </div>
+  </div>
+
+</section>
+
+  <main class="container">
+<!-- STUDENT PROFILE -->
+<section class="student-profile stat-card" id="profileSection">
+  <h2>👤 My Profile</h2>
+  <p>Welcome to your learning journey!</p>
+
+  <div class="profile-details">
+    <h3 id="profileName">Student Name</h3>
+    <p id="profileEmail">student@email.com</p>
+  </div>
+
+  <button class="secondary-btn" id="logoutBtn">
+    Logout
+  </button>
+</section>
+    <section class="welcome">
+      <p class="eyebrow">YOUR LEARNING SPACE</p>
+      <h1>Learn something new today. ✨</h1>
+      <p>Take quizzes, build your streak and grow together.</p>
+    </section>
+
+    <section class="stats">
+
+  <!-- COMBINED STUDY STREAK + CALENDAR -->
+<article class="stat-card streak">
+
+  <div class="streak-summary">
+
+    <div class="streak-info">
+      <span class="stat-icon">🔥</span>
+      <h3>Study Activity</h3>
+      <h2 id="streakCount">0 days</h2>
+      <small>Keep your daily streak alive!</small>
+    </div>
+
+    <div class="quiz-attempt-stat">
+      <span>📝</span>
+      <div>
+        <p>Quizzes Attempted</p>
+        <h3 id="totalQuizzes">0</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="calendar-header">
+    <button id="prevMonth">❮</button>
+    <h3 id="calendarMonth">Month Year</h3>
+    <button id="nextMonth">❯</button>
+  </div>
+
+  <div id="streakCalendar" class="streak-calendar"></div>
+
+</article>
+  <!-- QUIZ HISTORY -->
+  <article class="stat-card quiz-history-card">
+    <h3>📜 Quiz & Examination History</h3>
+    <p>Track all your quiz attempts and examination results.</p>
+
+    <div id="quizHistory">
+      <p>Loading your history...</p>
+    </div>
+
+    <button class="secondary-btn" id="viewAllHistoryBtn">
+      View All History
+    </button>
+  </article>
+  <!-- PERFORMANCE ANALYTICS -->
+<article class="stat-card performance-analytics">
+
+  <h2>📊 Performance Analytics</h2>
+  <p>Understand your learning progress and performance.</p>
+
+  <div class="community-grid">
+
+    <div class="community-card">
+      <h3>📚 Total Quizzes</h3>
+      <h2 id="analyticsTotalQuizzes">0</h2>
+    </div>
+
+    <div class="community-card">
+      <h3>📝 Examinations Completed</h3>
+      <h2 id="analyticsTotalExams">0</h2>
+    </div>
+
+    <div class="community-card">
+      <h3>🎯 Average Score</h3>
+      <h2 id="analyticsAverageScore">0%</h2>
+    </div>
+
+    <div class="community-card">
+      <h3>🏆 Best Subject</h3>
+      <h2 id="analyticsBestSubject">--</h2>
+    </div>
+
+  </div>
+
+  <div class="analytics-subject-performance">
+    <h3>📈 Subject-wise Performance</h3>
+    <div id="subjectPerformanceContainer">
+      <p>Your subject performance will appear here.</p>
+    </div>
+  </div>
+
+</article>
+    </article>
+
+</section>
+<!-- End of Dashboard Stats -->
+
+<section class="section" id="homeQuizSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PICK UP A SKILL</p>
+          <h2>Explore quizzes</h2>
+        </div>
+        <span class="pill">Practice zone</span>
+      </div>
+
+      <div class="quiz-grid">
+
+        <article class="quiz-card">
+          <div class="quiz-emoji">💻</div>
+          <h3>JavaScript Basics</h3>
+          <p>Test your programming knowledge.</p>
+          <span class="meta">5 questions · Beginner</span>
+          <button class="primary-btn" data-quiz="JavaScript Basics">
+            Start quiz
+          </button>
+        </article>
+
+        <article class="quiz-card">
+          <div class="quiz-emoji">🗄️</div>
+          <h3>Database Basics</h3>
+          <p>Explore tables, keys and queries.</p>
+          <span class="meta">5 questions · Beginner</span>
+          <button class="primary-btn" data-quiz="Database Basics">
+            Start quiz
+          </button>
+        </article>
+
+        <article class="quiz-card">
+          <div class="quiz-emoji">🌐</div>
+          <h3>Web Development</h3>
+          <p>Practice HTML and CSS concepts.</p>
+          <span class="meta">5 questions · Beginner</span>
+          <button class="primary-btn" data-quiz="Web Development">
+            Start quiz
+          </button>
+        </article>
+                <!-- Python Programming -->
+        <article class="quiz-card">
+          <div class="quiz-emoji">🐍</div>
+          <h3>Python Programming</h3>
+          <p>Learn Python syntax and programming concepts.</p>
+          <span class="meta">5 questions · Beginner</span>
+          <button class="primary-btn" data-quiz="Python Programming">
+            Start quiz
+          </button>
+        </article>
+
+        <!-- C Programming -->
+        <article class="quiz-card">
+          <div class="quiz-emoji">💻</div>
+          <h3>C Programming</h3>
+          <p>Practice fundamental C programming concepts.</p>
+          <span class="meta">5 questions · Beginner</span>
+          <button class="primary-btn" data-quiz="C Programming">
+            Start quiz
+          </button>
+        </article>
+
+        <!-- Data Structures -->
+        <article class="quiz-card">
+          <div class="quiz-emoji">🧩</div>
+          <h3>Data Structures</h3>
+          <p>Explore arrays, stacks, queues and linked lists.</p>
+          <span class="meta">5 questions · Beginner</span>
+          <button class="primary-btn" data-quiz="Data Structures">
+            Start quiz
+          </button>
+        </article>
+
+      </div>
+      
+       </section>
+
+<!-- WEEKLY & MONTHLY LEADERBOARD -->
+<section class="section" id="leaderboardSection">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">QUIZCONNECT RANKINGS</p>
+      <h2>🏆 Student Leaderboard</h2>
+      <p>Celebrate your progress and compete with fellow students!</p>
+    </div>
+  </div>
+
+  <div class="leaderboard-tabs">
+    <button class="primary-btn" id="weeklyLeaderboardBtn">
+      📅 Weekly
+    </button>
+
+    <button class="secondary-btn" id="monthlyLeaderboardBtn">
+      🗓️ Monthly
+    </button>
+  </div>
+
+  <div id="leaderboardPeriodTitle">
+    <h3>🏆 Weekly Top Performers</h3>
+  </div>
+
+  <div id="leaderboardContainer">
+    <p>Loading leaderboard...</p>
+  </div>
+
+  <div id="myLeaderboardRank"></div>
+
+</section>
+
+<!-- STUDENT COMMUNITY -->
+<section class="section" id="communitySection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">QUIZCONNECT COMMUNITY</p>
+      <h2>🌟 Our Learning Community</h2>
+      <p>Meet students and celebrate their learning progress!</p>
+    </div>
+  </div>
+
+  <div id="communityMembers" class="community-grid">
+    <p>Loading community members...</p>
+  </div>
+<button class="primary-btn" id="openGroupChatBtn">
+  💬 Explore Group Chats →
+</button>
+  <button class="secondary-btn" id="backHomeBtn">
+    ← Back to Home
+  </button>
+    </section>
+    <!-- STUDENT GROUP CHAT -->
+<section class="section" id="groupChatSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">QUIZCONNECT GROUPS</p>
+      <h2>💬 Student Group Chat</h2>
+      <p>Connect, discuss doubts and learn together!</p>
+    </div>
+  </div>
+
+  <div id="chatGroupsContainer" class="community-grid">
+    <p>Loading discussion groups...</p>
+  </div>
+
+  <div id="groupChatWindow" hidden>
+
+    <h3 id="activeGroupName"></h3>
+
+    <div id="groupMessagesContainer"></div>
+
+    <div class="ai-chat-input">
+      <input
+        type="text"
+        id="groupMessageInput"
+        placeholder="Type your message..."
+      >
+
+      <button type="button" id="sendGroupMessageBtn">
+        Send ↑
+      </button>
+    </div>
+
+  </div>
+
+  <button class="secondary-btn" id="backToGroupsBtn" hidden>
+    ← Back to Groups
+  </button>
+
+  <button class="secondary-btn" id="backFromGroupChatBtn">
+    ← Back to Community
+  </button>
+
+</section>
+ <!-- End of Student Community -->
+
+  <section class="section community">
+  <p class="eyebrow">GROW TOGETHER</p>
+  <h2>Study motivation ❤️</h2>
+  <p>Celebrate your progress and get inspired by other learners.</p>
+
+  <button class="secondary-btn" id="communityBtn">
+    Explore community
+  </button>
+
+  <button class="secondary-btn" id="achievementsBtn">
+    🏆 My Achievements
+  </button>
+  <button class="secondary-btn" id="myCertificateBtn">
+  🎓 My Certificate
+</button>
+
+  <button class="secondary-btn" id="learningPathsBtn">
+    📚 Explore Learning Paths
+  </button>
+  <button class="primary-btn" id="studentJourneyBtn">
+  🎓 My Student Development Journey
+</button>
+  <button class="primary-btn" id="examinationBtn">
+  📝 Online Examination
+</button>
+<button class="secondary-btn" id="placementHubBtn">
+  🚀 Startup & Placement Hub
+</button>
+
+<!-- CODING PLAYGROUND -->
+<article class="community-card">
+  <h3>💻 Coding Playground</h3>
+  <p>
+    Write, run and practise programs in seven programming
+    languages. Improve your coding skills through hands-on practice!
+  </p>
+  <button class="primary-btn" id="codingPlaygroundBtn">
+    Open Coding Playground →
+  </button>
+</article>
+<!-- PERSONALIZED LEARNING RECOMMENDATIONS -->
+
+<article class="community-card">
+  <h3>🤖 Personalized Learning Recommendations</h3>
+
+  <p>
+    Get smart learning suggestions based on your quiz performance,
+    strengths and areas that need improvement.
+  </p>
+
+  <button class="primary-btn" id="learningRecommendationsBtn">
+    View My Recommendations →
+  </button>
+</article>
+<p id="message" class="message"></p>
+</section>
+<!-- INTERVIEW PREPARATION -->
+<article class="community-card">
+  <h3>🎯 Interview Preparation</h3>
+
+  <p>
+    Prepare for technical and HR interviews with
+    commonly asked questions, answers and mock
+    interview practice.
+  </p>
+
+  <button class="primary-btn" id="interviewPrepBtn">
+    Start Interview Preparation →
+  </button>
+</article>
+<article class="community-card">
+  <h3>🔥 Daily Coding Challenge</h3>
+  <p>
+    Solve a new programming problem every day,
+    practise coding and improve your problem-solving skills.
+  </p>
+  <button class="primary-btn" id="dailyCodingChallengeBtn">
+    Solve Today's Challenge →
+  </button>
+</article>
+<article class="community-card">
+  <h3>❓ Question of the Day</h3>
+  <p>
+    Challenge yourself with a new daily MCQ.
+    Test your knowledge and improve every day!
+  </p>
+  <button class="primary-btn" id="questionOfTheDayBtn">
+    Answer Today's Question →
+  </button>
+</article>
+<!-- PERSONALIZED LEARNING RECOMMENDATIONS -->
+
+<section class="section" id="learningRecommendationsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SMART LEARNING ASSISTANT</p>
+      <h2>🤖 Your Personalized Recommendations</h2>
+      <p>Suggestions based on your learning performance and progress.</p>
+    </div>
+  </div>
+
+  <div id="learningRecommendationsList" class="community-grid">
+    <p>Analysing your learning progress...</p>
+  </div>
+
+  <button class="secondary-btn" id="backFromRecommendations">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- VTU HUB -->
+
+<section class="section" id="vtuHubSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">VTU STUDENT RESOURCE CENTRE</p>
+      <h2>🎓 VTU Hub</h2>
+      <p>Explore syllabus, notes, question papers and practice tests.</p>
+    </div>
+  </div>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>📘 2022 Scheme</h3>
+      <p>Access study resources under the VTU 2022 Scheme.</p>
+      <button class="primary-btn" id="vtu2022Btn">
+        Explore 2022 Scheme →
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>📗 2025 Scheme</h3>
+      <p>Access study resources under the VTU 2025 Scheme.</p>
+      <button class="primary-btn" id="vtu2025Btn">
+        Explore 2025 Scheme →
+      </button>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromVtuHub">
+    ← Back to Home
+  </button>
+
+</section>
+    <!-- MY ACHIEVEMENTS -->
+
+<section class="section" id="achievementsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR PROGRESS</p>
+      <h2>🏆 My Achievements</h2>
+      <p>Celebrate every milestone in your learning journey!</p>
+    </div>
+  </div>
+
+  <div id="myBadges" class="community-grid">
+    <p>Loading your achievements...</p>
+  </div>
+
+  <button class="secondary-btn" id="backFromAchievements">
+    ← Back to Home
+  </button>
+
+</section>
+
+
+</section>
+<!-- STARTUP & PLACEMENT HUB -->
+
+<section class="section" id="placementHubSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">BUILD YOUR CAREER</p>
+      <h2>🚀 Startup & Placement Hub</h2>
+      <p>Discover opportunities, develop skills and launch your career!</p>
+    </div>
+    </div>
+
+  <!-- QUIZCONNECT CAREER MISSION -->
+  <article class="community-card">
+    <h3>💛 Your CGPA Doesn't Define Your Potential.</h3>
+    <p>
+      Discover internships and career opportunities where your
+      skills, passion and determination matter.
+      Every student deserves an opportunity to grow!
+    </p>
+  </article>
+
+  <div class="community-grid">
+    <article class="community-card">
+      <h3>🏢 Startup Companies</h3>
+      <p>Explore innovative companies and discover career opportunities.</p>
+      <button class="primary-btn" id="exploreCompaniesBtn">
+  Explore Companies
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>💼 Internships</h3>
+      <p>Discover internship opportunities for students.</p>
+      <button class="primary-btn" id="exploreInternshipsBtn">
+  Explore Internships
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🎯 Fresher Jobs</h3>
+      <p>Find entry-level job opportunities for fresh graduates.</p>
+      <button class="primary-btn" id="exploreJobsBtn">
+  Explore Jobs
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🛠️ Required Skills</h3>
+      <p>Understand the technical and professional skills companies expect.</p>
+      <button class="primary-btn" id="exploreSkillsBtn">
+  Explore Skills
+</button>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromPlacementHub">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- CODING PLAYGROUND -->
+<section class="section" id="codingPlaygroundSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">PRACTICE • EXPERIMENT • LEARN</p>
+      <h2>💻 Coding Playground</h2>
+      <p>Write code, run programs and improve your programming skills!</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+
+    <label for="codingLanguage">Select Programming Language</label>
+
+    <select id="codingLanguage">
+      <option value="javascript">JavaScript</option>
+      <option value="python">Python</option>
+      <option value="c">C</option>
+      <option value="cpp">C++</option>
+      <option value="java">Java</option>
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+    </select>
+
+    <h3>📝 Code Editor</h3>
+
+    <textarea
+      id="codeEditor"
+      rows="15"
+      placeholder="Write your code here..."
+    ></textarea>
+
+    <div>
+      <button class="primary-btn" id="runCodeBtn">
+        ▶️ Run Code
+      </button>
+
+      <button class="secondary-btn" id="clearCodeBtn">
+        🧹 Clear Code
+      </button>
+    </div>
+
+    <h3>🖥️ Output</h3>
+
+    <pre id="codeOutput">Your output will appear here...</pre>
+
+<iframe
+  id="codingPreview"
+  title="Code Preview"
+  sandbox="allow-scripts"
+  style="width:100%; height:300px; border:1px solid #ccc;
+  border-radius:10px; background:white; margin-top:15px;"
+></iframe>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromCodingPlayground">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- INTERVIEW PREPARATION -->
+<section class="section" id="interviewPrepSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">PREPARE • PRACTICE • SUCCEED</p>
+      <h2>🎯 Interview Preparation</h2>
+      <p>Build confidence and prepare for your dream career!</p>
+    </div>
+  </div>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>💻 Technical Interviews</h3>
+      <p>Practise programming, DBMS, DSA, OS and networking questions.</p>
+      <button class="primary-btn" data-interview-category="technical">
+        Explore Technical Questions →
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>🤝 HR Interviews</h3>
+      <p>Prepare for personal introductions, strengths, weaknesses and career goals.</p>
+      <button class="primary-btn" data-interview-category="hr">
+        Explore HR Questions →
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>🎤 Mock Interviews</h3>
+      <p>Test your knowledge and practise answering interview questions.</p>
+      <button class="primary-btn" data-interview-category="mock">
+        Start Mock Interview →
+      </button>
+    </article>
+
+  </div>
+
+  <div id="interviewQuestionsContainer"></div>
+
+  <button class="secondary-btn" id="backFromInterviewPrep">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- DAILY CODING CHALLENGE -->
+<section class="section" id="dailyCodingChallengeSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THINK • CODE • IMPROVE</p>
+      <h2>🔥 Daily Coding Challenge</h2>
+      <p>Solve today's problem and improve your programming skills!</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+
+    <h3 id="dailyChallengeTitle">Today's Challenge</h3>
+
+    <p id="dailyChallengeDifficulty">Difficulty: Easy</p>
+
+    <p id="dailyChallengeDescription"></p>
+
+    <h3>💡 Example</h3>
+    <pre id="dailyChallengeExample"></pre>
+
+    <h3>Choose Programming Language</h3>
+
+    <select id="dailyChallengeLanguage">
+      <option value="javascript">JavaScript</option>
+      <option value="python">Python</option>
+      <option value="c">C</option>
+      <option value="cpp">C++</option>
+      <option value="java">Java</option>
+    </select>
+
+    <h3>Write Your Solution</h3>
+
+    <textarea
+      id="dailyChallengeCode"
+      rows="12"
+      placeholder="Write your code here..."
+      style="width:100%;"
+    ></textarea>
+
+    <br><br>
+
+    <button class="primary-btn" id="runDailyChallengeBtn">
+      Run Code →
+    </button>
+
+    <button class="secondary-btn" id="showDailyChallengeHint">
+      💡 Show Hint
+    </button>
+
+    <button class="secondary-btn" id="showDailyChallengeSolution">
+      View Solution
+    </button>
+
+    <div id="dailyChallengeHint" hidden></div>
+
+    <div id="dailyChallengeSolution" hidden></div>
+
+    <div id="dailyChallengeOutput"></div>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromDailyChallenge">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- QUESTION OF THE DAY -->
+<section class="section" id="questionOfTheDaySection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">LEARN • THINK • GROW</p>
+      <h2>❓ Question of the Day</h2>
+      <p>Answer one new question every day!</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+
+    <h3 id="dailyQuestionCategory">Today's Topic</h3>
+
+    <h2 id="dailyQuestionText"></h2>
+
+    <div id="dailyQuestionOptions"></div>
+
+    <button class="primary-btn" id="submitDailyAnswer">
+      Submit Answer →
+    </button>
+
+    <div id="dailyQuestionFeedback"></div>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromQuestionOfDay">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- BOOKMARKED QUESTIONS SECTION -->
+
+<section class="section" id="bookmarkedQuestionsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SAVE • REVISE • IMPROVE</p>
+      <h2>🔖 My Bookmarked Questions</h2>
+      <p>All your saved questions in one place.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <div id="bookmarkedQuestionsList">
+      <p>Loading your bookmarked questions...</p>
+    </div>
+  </div>
+
+  <button class="secondary-btn" id="backFromBookmarks">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- DAILY LEARNING GOALS SECTION -->
+
+<section class="section" id="dailyLearningGoalsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SET • TRACK • ACHIEVE</p>
+      <h2>🎯 Daily Learning Goals</h2>
+      <p>Build a daily learning habit!</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+
+    <h3>Choose Your Daily Quiz Target</h3>
+
+    <select id="dailyQuizTarget">
+      <option value="1">1 Quiz</option>
+      <option value="3" selected>3 Quizzes</option>
+      <option value="5">5 Quizzes</option>
+      <option value="10">10 Quizzes</option>
+    </select>
+
+    <br><br>
+
+    <button class="primary-btn" id="saveDailyGoalBtn">
+      Save My Goal →
+    </button>
+
+    <hr>
+
+    <h3>📊 Today's Progress</h3>
+
+    <p id="dailyGoalProgress">Loading progress...</p>
+
+    <progress id="dailyGoalBar" value="0" max="3"
+      style="width:100%;"></progress>
+
+    <p id="dailyGoalMessage"></p>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromDailyGoals">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- NOTIFICATIONS SECTION -->
+<section class="section" id="notificationsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">STAY UPDATED</p>
+      <h2>🔔 My Notifications</h2>
+      <p>All your important updates in one place.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+    <h3>📬 Your Notifications</h3>
+
+    <p id="notificationCount">Loading notifications...</p>
+
+    <div id="notificationsList"></div>
+  </div>
+
+  <button class="secondary-btn" id="backFromNotifications">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- MONTHLY PROGRESS REPORTS SECTION -->
+<section class="section" id="monthlyReportsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+      <h2>📊 Monthly Progress Reports</h2>
+      <p>Review your learning performance month by month.</p>
+    </div>
+  </div>
+
+  <div class="community-card">
+
+    <h3>📅 Select Month</h3>
+
+    <input
+      type="month"
+      id="reportMonth"
+    >
+
+    <button class="primary-btn" id="generateMonthlyReportBtn">
+      Generate Report
+    </button>
+
+  </div>
+
+  <div id="monthlyReportResult" class="community-card">
+    Select a month and generate your report.
+  </div>
+
+  <button class="secondary-btn" id="backFromMonthlyReports">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- RESUME SCORE CHECKER SECTION -->
+<section class="section" id="resumeScoreCheckerSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">CAREER DEVELOPMENT</p>
+      <h2>📄 Resume Score Checker</h2>
+      <p>Check your resume and discover ways to improve it.</p>
+    </div>
+  </div>
+ 
+  <div class="community-card">
+
+    <h3>📤 Upload Your Resume</h3>
+
+    <p>Upload your resume in PDF format.</p>
+
+    <input
+      type="file"
+      id="resumeUpload"
+      accept=".pdf,application/pdf"
+    >
+
+    <button class="primary-btn" id="analyzeResumeBtn">
+      Analyse My Resume →
+    </button>
+
+  </div>
+
+  <div id="resumeAnalysisResult" class="community-card">
+    Your resume analysis will appear here.
+  </div>
+
+  <button class="secondary-btn" id="backFromResumeChecker">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- INTERNSHIP APPLICATION TRACKER SECTION -->
+<section class="section" id="internshipTrackerSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">CAREER DEVELOPMENT</p>
+      <h2>📋 Internship Application Tracker</h2>
+      <p>Manage and track your internship and job applications.</p>
+    </div>
+  </div>
+
+  <!-- APPLICATION STATISTICS -->
+  <div class="community-card">
+    <h3>📊 Application Overview</h3>
+
+    <p>Total Applications: <span id="totalApplications">0</span></p>
+    <p>Applied: <span id="appliedCount">0</span></p>
+    <p>Shortlisted: <span id="shortlistedCount">0</span></p>
+    <p>Interviews: <span id="interviewCount">0</span></p>
+    <p>Selected: <span id="selectedCount">0</span></p>
+    <p>Rejected: <span id="rejectedCount">0</span></p>
+  </div>
+
+  <!-- ADD APPLICATION FORM -->
+  <div class="community-card">
+
+    <h3>➕ Add New Application</h3>
+
+    <input type="text" id="applicationCompany"
+      placeholder="Company Name">
+
+    <input type="text" id="applicationRole"
+      placeholder="Job / Internship Role">
+
+    <select id="applicationType">
+      <option value="Internship">Internship</option>
+      <option value="Job">Full-Time Job</option>
+    </select>
+
+    <label>Application Date</label>
+    <input type="date" id="applicationDate">
+
+    <input type="url" id="applicationLink"
+      placeholder="Application Link (optional)">
+
+    <select id="applicationStatus">
+      <option value="Applied">Applied</option>
+      <option value="Shortlisted">Shortlisted</option>
+      <option value="Interview Scheduled">Interview Scheduled</option>
+      <option value="Selected">Selected</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+
+    <textarea id="applicationNotes"
+      placeholder="Notes (optional)"></textarea>
+
+    <button class="primary-btn" id="saveApplicationBtn">
+      Save Application
+    </button>
+
+  </div>
+
+  <!-- APPLICATION LIST -->
+  <div class="community-card">
+    <h3>📂 My Applications</h3>
+    <div id="applicationsList">
+      Your applications will appear here.
+    </div>
+  </div>
+
+  <button class="secondary-btn" id="backFromInternshipTracker">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- DIFFICULTY BASED PRACTICE TESTS SECTION -->
+<section class="section" id="difficultyPracticeSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SKILL DEVELOPMENT</p>
+      <h2>🎯 Difficulty-Based Practice Tests</h2>
+      <p>Choose your difficulty and challenge yourself!</p>
+    </div>
+  </div>
+
+  <!-- DIFFICULTY OPTIONS -->
+
+  <div class="community-card">
+    <h3>🟢 Easy Level</h3>
+    <p>Beginner-friendly questions to strengthen your basics.</p>
+    <button class="primary-btn"
+      onclick="startDifficultyTest('Easy')">
+      Start Easy Test →
+    </button>
+  </div>
+
+  <div class="community-card">
+    <h3>🟡 Medium Level</h3>
+    <p>Test your understanding with intermediate questions.</p>
+    <button class="primary-btn"
+      onclick="startDifficultyTest('Medium')">
+      Start Medium Test →
+    </button>
+  </div>
+
+  <div class="community-card">
+    <h3>🔴 Hard Level</h3>
+    <p>Challenge yourself with advanced questions.</p>
+    <button class="primary-btn"
+      onclick="startDifficultyTest('Hard')">
+      Start Hard Test →
+    </button>
+  </div>
+
+  <div id="difficultyTestArea" class="community-card" hidden>
+    Test questions will appear here.
+  </div>
+
+  <button class="secondary-btn" id="backFromDifficultyPractice">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- RESUME SCORE CHECKER CARD -->
+<article class="community-card">
+  <h3>📄 Resume Score Checker</h3>
+  <p>
+    Analyse your resume, identify missing sections,
+    improve your skills and become job-ready!
+  </p>
+  <button class="primary-btn" id="resumeScoreCheckerBtn">
+    Check My Resume →
+  </button>
+</article>
+
+<!-- INTERNSHIP APPLICATION TRACKER CARD -->
+<article class="community-card">
+  <h3>📋 Internship Application Tracker</h3>
+  <p>
+    Track your internship and job applications,
+    monitor interview progress and stay organised!
+  </p>
+  <button class="primary-btn" id="internshipTrackerBtn">
+    Track My Applications →
+  </button>
+</article>
+
+<!-- DIFFICULTY BASED PRACTICE TESTS -->
+<article class="community-card">
+  <h3>🎯 Difficulty-Based Practice Tests</h3>
+  <p>
+    Challenge yourself with Easy, Medium and Hard
+    practice tests. Improve your skills step by step!
+  </p>
+  <button class="primary-btn" id="difficultyPracticeBtn">
+    Explore Practice Tests →
+  </button>
+</article>
+
+<!-- BOOKMARKED QUESTIONS CARD -->
+<article class="community-card">
+  <h3>🔖 My Bookmarked Questions</h3>
+  <p>
+    Save important questions and revisit them anytime
+    for quick revision and practice.
+  </p>
+  <button class="primary-btn" id="bookmarkedQuestionsBtn">
+    View Bookmarks →
+  </button>
+</article>
+<!-- DAILY LEARNING GOALS CARD -->
+
+<article class="community-card">
+  <h3>🎯 Daily Learning Goals</h3>
+
+  <p>
+    Set your daily quiz target, track your progress
+    and become a consistent learner!
+  </p>
+
+  <button class="primary-btn" id="dailyLearningGoalsBtn">
+    Set My Daily Goal →
+  </button>
+</article>
+<!-- NOTIFICATIONS CARD -->
+<article class="community-card">
+  <h3>🔔 Notifications</h3>
+  <p>
+    Stay updated with quiz reminders, exam announcements
+    and important learning updates!
+  </p>
+  <button class="primary-btn" id="notificationsBtn">
+    View Notifications →
+  </button>
+</article>
+<!-- MONTHLY PROGRESS REPORTS CARD -->
+<article class="community-card">
+  <h3>📊 Monthly Progress Reports</h3>
+  <p>
+    Track your monthly quiz performance, average scores,
+    strongest subjects and learning activity!
+  </p>
+  <button class="primary-btn" id="monthlyReportsBtn">
+    View Monthly Report →
+  </button>
+</article>
+<!-- STARTUP COMPANIES -->
+
+<section class="section" id="startupCompaniesSection" hidden>
+
+  <p class="eyebrow">EXPLORE THE INDUSTRY</p>
+  <h2>🏢 Startup Companies</h2>
+  <p>Discover innovative companies and explore career opportunities.</p>
+
+  <div class="community-grid" id="startupCompaniesContainer">
+
+  <article class="community-card">
+    <h3>💳 Razorpay</h3>
+    <p>FinTech | Digital Payments</p>
+    <p>Explore opportunities in software engineering, product development and more.</p>
+    <a href="https://razorpay.com/careers/" target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <article class="community-card">
+    <h3>🛍️ Meesho</h3>
+    <p>E-Commerce | Technology</p>
+    <p>Explore opportunities in engineering, product design and data science.</p>
+    <a href="https://www.meesho.io/jobs" target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <article class="community-card">
+    <h3>📈 Groww</h3>
+    <p>FinTech | Investment Technology</p>
+    <p>Explore engineering, data analytics, product and business opportunities.</p>
+    <a href="https://groww.in/careers" target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <article class="community-card">
+    <h3>⚡ Zepto</h3>
+    <p>E-Commerce | Quick Commerce</p>
+    <p>Explore technology, operations and business career opportunities.</p>
+    <a href="https://www.zepto.com/s/careers" target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+</div>
+
+  <button class="secondary-btn" id="backToPlacementHub">
+    ← Back to Placement Hub
+  </button>
+
+</section>
+<!-- INTERNSHIPS -->
+
+<section class="section" id="internshipsSection" hidden>
+
+  <p class="eyebrow">START YOUR CAREER JOURNEY</p>
+  <h2>💼 Internship Opportunities</h2>
+  <p>Explore technical and non-technical internships.</p>
+
+<div class="internship-category-heading"></div>
+  <h3>💰 Stipend-Paid Internships</h3>
+  <p>Explore internships that offer financial compensation.</p>
+</div>
+
+  <article class="community-card">
+    <h3>🏛️ NICSI – Winter Internship 2026</h3>
+
+    <p><strong>Organization:</strong> NICSI, MeitY, Government of India</p>
+
+    <p><strong>Domains:</strong> AI/ML, Cybersecurity, Data Science,
+    Cloud Computing, Software Development and UI/UX.</p>
+
+    <p><strong>Eligibility:</strong> Relevant B.Tech/BE, M.Tech/ME,
+    MCA and M.Sc. students.</p>
+
+    <p><strong>UG Criteria:</strong> Completed or appeared in
+    second-year/fourth-semester examinations and minimum 70%
+    in Class 12.</p>
+
+    <p><strong>Duration:</strong> 6 Months</p>
+    <p><strong>Positions:</strong> 30</p>
+    <p><strong>Internship Type:</strong> Paid</p>
+    <p><strong>Minimum CGPA:</strong> Not specified in the listed criteria.</p>
+
+<p><strong>Active Backlogs:</strong> Not specified.</p>
+
+<p><strong>Backlog History:</strong> Not specified.</p>
+
+<p><strong>Work Mode:</strong> Check the official notification.</p>
+    <p><strong>Deadline:</strong> 20 December 2026</p>
+
+    <p><strong>Documents:</strong> Academic marksheets and college NOC.</p>
+
+    <a href="https://nicsi.nic.in/nicsi/internship/"
+       target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Application Details</button>
+    </a>
+
+    <br><br>
+
+    <a href="https://nicsi.nic.in/nicsi/pdfs/internship/NICSI_Internship_Scheme_Updated_20_nov_2026.pdf"
+       target="_blank" rel="noopener noreferrer">
+      Read Official Internship Scheme
+    </a>
+  </article>
+  <div class="internship-category-heading"></div>
+  <h3>🔄 Internships with Variable Stipends</h3>
+  <p>Stipend depends on the selected role and offer.</p>
+</div>
+  <article class="community-card">
+  <h3>💻 Spellzee – Remote Internship</h3>
+
+  <p><strong>Organization:</strong> Spellzee Edutech Solutions Pvt. Ltd.</p>
+
+  <p><strong>Domains:</strong> Teaching Support, Content,
+  Design, Marketing, Operations, Sales and Technology.</p>
+
+  <p><strong>Eligibility:</strong> Students and recent graduates.</p>
+
+  <p><strong>Work Mode:</strong> 100% Remote – Anywhere in India.</p>
+
+  <p><strong>Duration:</strong> Minimum 2 Months.</p>
+
+  <p><strong>Stipend:</strong> Paid or unpaid depending on the role.
+  Confirmed at offer stage.</p>
+
+  <p><strong>Minimum CGPA:</strong> Not specified.</p>
+
+<p><strong>Active Backlogs:</strong> Not specified.</p>
+
+<p><strong>Backlog History:</strong> Not specified.</p>
+
+<p><strong>Language:</strong> Clear spoken and written English.</p>
+
+<p><strong>Requirements:</strong> Laptop and stable internet connection.</p>
+
+<p><strong>Application Deadline:</strong> Check official page.</p>
+  <a href="https://spellzee.in/careers/internships"
+     target="_blank" rel="noopener noreferrer">
+    <button class="primary-btn">View Internship & Apply</button>
+  </a>
+</article>
+<div class="internship-category-heading"></div>
+  <h3>🆓 Free Internships</h3>
+  <p>Explore internship opportunities without a stipend.</p>
+</div>
+<article class="community-card">
+  <h3>🤖 KartAI – Remote Internship Opportunities</h3>
+
+  <p><strong>Organization:</strong> KartAI</p>
+
+  <p><strong>Available Roles:</strong> AI Developer Intern,
+  Content Creator Intern and Social Media Manager Intern.</p>
+
+  <p><strong>Eligibility:</strong> Apply through the official
+  careers page and check role-specific requirements.</p>
+
+  <p><strong>Work Mode:</strong> 100% Remote – India.</p>
+
+  <p><strong>Duration:</strong> 3 Months.</p>
+
+  <p><strong>Stipend:</strong> Unpaid.</p>
+
+  <p><strong>Benefits:</strong> Internship certificate,
+  Claude Pro access and flexible working hours.</p>
+
+  <p><strong>PPO:</strong> Possible based on performance.</p>
+
+  <p><strong>Minimum CGPA:</strong> Not specified.</p>
+
+  <p><strong>Active Backlogs:</strong> Not specified.</p>
+
+  <p><strong>Backlog History:</strong> Not specified.</p>
+
+  <p><strong>Application Deadline:</strong> Check official page.</p>
+
+  <p><strong>Application:</strong> Send your CV through the
+  official careers page.</p>
+
+  <a href="https://www.kartai.app/careers/"
+     target="_blank" rel="noopener noreferrer">
+    <button class="primary-btn">Explore & Apply</button>
+  </a>
+
+  <p><small>Note: KartAI states that it never charges
+  candidates an application fee.</small></p>
+</article>
+
+</div>
+  <button class="secondary-btn" id="backFromInternships">
+    ← Back to Placement Hub
+  </button>
+
+</section>
+<!-- FRESHER JOBS -->
+
+<section class="section" id="fresherJobsSection" hidden>
+
+  <p class="eyebrow">BEGIN YOUR PROFESSIONAL JOURNEY</p>
+  <h2>🎯 Fresher Job Opportunities</h2>
+  <p>Explore entry-level technical and non-technical career opportunities.</p>
+<div class="community-grid" id="fresherJobsContainer">
+
+  <!-- HCLTECH TECHNICAL -->
+  <article class="community-card">
+    <h3>💻 HCLTech – Graduate Engineer Trainee</h3>
+
+    <p><strong>Category:</strong> Technical</p>
+    <p><strong>Eligibility:</strong> B.E/B.Tech and M.E/M.Tech graduates.</p>
+    <p><strong>Skills:</strong> Programming, problem-solving and technical fundamentals.</p>
+    <p><strong>Role:</strong> Engineering and technology projects.</p>
+
+    <a href="https://www.hcltech.com/careers/campus-hiring"
+       target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <!-- HCLTECH NON-TECHNICAL -->
+  <article class="community-card">
+    <h3>📊 HCLTech – Graduate Trainee</h3>
+
+    <p><strong>Category:</strong> Non-Technical</p>
+    <p><strong>Eligibility:</strong> BA, BBA, B.Com, BCA, B.Sc and B.Pharma graduates.</p>
+    <p><strong>Skills:</strong> Communication, teamwork and analytical thinking.</p>
+    <p><strong>Areas:</strong> Finance, HR, Compliance and Tech Projects.</p>
+
+    <a href="https://www.hcltech.com/careers/campus-hiring"
+       target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <!-- ORACLE TECHNICAL -->
+  <article class="community-card">
+    <h3>🌐 Oracle – Graduate Engineering Opportunities</h3>
+
+    <p><strong>Category:</strong> Technical</p>
+    <p><strong>Eligibility:</strong> Computer Science and engineering graduates.</p>
+    <p><strong>Skills:</strong> Programming, software development, AI/ML fundamentals.</p>
+    <p><strong>Area:</strong> Software Engineering and Development.</p>
+
+    <a href="https://www.oracle.com/in/careers/students-grads/"
+       target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <!-- ORACLE CONSULTING -->
+  <article class="community-card">
+    <h3>📈 Oracle – Graduate Consulting</h3>
+
+    <p><strong>Category:</strong> Non-Technical / Business</p>
+    <p><strong>Eligibility:</strong> Graduates from different academic disciplines.</p>
+    <p><strong>Skills:</strong> Communication, problem-solving and business knowledge.</p>
+    <p><strong>Area:</strong> Consulting and customer solutions.</p>
+
+    <a href="https://www.oracle.com/in/careers/students-grads/"
+       target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+  <!-- ORACLE SALES -->
+  <article class="community-card">
+    <h3>🤝 Oracle – Sales & Business Development</h3>
+
+    <p><strong>Category:</strong> Non-Technical</p>
+    <p><strong>Eligibility:</strong> Graduates from all academic backgrounds.</p>
+    <p><strong>Skills:</strong> Communication, negotiation and customer relationship management.</p>
+    <p><strong>Area:</strong> Technology Sales and Business Development.</p>
+
+    <a href="https://www.oracle.com/in/careers/students-grads/"
+       target="_blank" rel="noopener noreferrer">
+      <button class="primary-btn">View Careers</button>
+    </a>
+  </article>
+
+</div>
+
+<button class="secondary-btn" id="backFromJobs">
+  ← Back to Placement Hub
+</button>
+
+</section>
+
+<!-- INDUSTRY REQUIRED SKILLS -->
+
+<section class="section" id="requiredSkillsSection" hidden>
+
+  <p class="eyebrow">PREPARE FOR YOUR FUTURE</p>
+  <h2>🛠️ Industry Required Skills</h2>
+  <p>Develop the skills employers look for in today's job market.</p>
+
+  <div class="community-grid">
+
+  <article class="community-card">
+    <h3>💻 Programming Skills</h3>
+    <p>Learn Java, Python, C, JavaScript and problem-solving.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://www.freecodecamp.org/learn/"
+       target="_blank" rel="noopener noreferrer">freeCodeCamp – Learn Programming</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.hackerrank.com/"
+       target="_blank" rel="noopener noreferrer">HackerRank – Coding Challenges</a>
+  </article>
+
+  <article class="community-card">
+    <h3>🗄️ Database Skills</h3>
+    <p>Learn SQL, DBMS, database design and data management.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://sqlbolt.com/"
+       target="_blank" rel="noopener noreferrer">SQLBolt – Interactive SQL Lessons</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.w3schools.com/sql/"
+       target="_blank" rel="noopener noreferrer">W3Schools – SQL Tutorials</a>
+  </article>
+
+  <article class="community-card">
+    <h3>🌐 Web & Software Development</h3>
+    <p>Learn HTML, CSS, JavaScript, React and software development.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development"
+       target="_blank" rel="noopener noreferrer">MDN – Web Development</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.frontendmentor.io/"
+       target="_blank" rel="noopener noreferrer">Frontend Mentor – Projects</a>
+  </article>
+
+  <article class="community-card">
+    <h3>🤖 Emerging Technologies</h3>
+    <p>Explore AI, Machine Learning, Cloud Computing and Cybersecurity.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://learn.microsoft.com/en-us/training/"
+       target="_blank" rel="noopener noreferrer">Microsoft Learn</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.kaggle.com/learn"
+       target="_blank" rel="noopener noreferrer">Kaggle Learn – AI & Data Science</a>
+  </article>
+
+  <article class="community-card">
+    <h3>🗣️ Communication Skills</h3>
+    <p>Improve English, presentation and interpersonal skills.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://learnenglish.britishcouncil.org/"
+       target="_blank" rel="noopener noreferrer">British Council – Learn English</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.toastmasters.org/"
+       target="_blank" rel="noopener noreferrer">Toastmasters – Public Speaking</a>
+  </article>
+
+  <article class="community-card">
+    <h3>🤝 Professional Skills</h3>
+    <p>Develop teamwork, leadership, time management and adaptability.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://www.coursera.org/"
+       target="_blank" rel="noopener noreferrer">Coursera – Professional Courses</a>
+    <p><strong>Practice:</strong></p>
+    <p>Participate in group projects, team activities and presentations.</p>
+  </article>
+
+  <article class="community-card">
+    <h3>📊 Analytical Skills</h3>
+    <p>Improve critical thinking, data analysis and decision-making.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://www.kaggle.com/learn"
+       target="_blank" rel="noopener noreferrer">Kaggle – Data Analysis</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.hackerrank.com/domains/sql"
+       target="_blank" rel="noopener noreferrer">HackerRank – SQL Practice</a>
+  </article>
+
+  <article class="community-card">
+    <h3>🎨 Creative Skills</h3>
+    <p>Explore UI/UX design, creativity, innovation and design thinking.</p>
+    <p><strong>Free Learning:</strong></p>
+    <a href="https://www.figma.com/resource-library/"
+       target="_blank" rel="noopener noreferrer">Figma – Design Resources</a>
+    <p><strong>Practice:</strong></p>
+    <a href="https://www.canva.com/designschool/"
+       target="_blank" rel="noopener noreferrer">Canva Design School</a>
+  </article>
+
+</div>
+  <button class="secondary-btn" id="backFromSkills">
+    ← Back to Placement Hub
+  </button>
+
+</section>
+<!-- LEARNING PATHS -->
+
+<section class="section" id="learningPathsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+      <h2>📚 Explore Learning Paths</h2>
+      <p>Learn step by step and unlock new levels!</p>
+    </div>
+  </div>
+
+  <div class="community-grid" id="learningPathsContainer">
+
+    <article class="community-card">
+      <h3>💛 JavaScript</h3>
+      <p>Master JavaScript from beginner to advanced.</p>
+      <p>10 Levels</p>
+      <button class="primary-btn" data-path="javascript">
+        Start Learning
+      </button>
+    </article>
+
+    <article class="community-card">
+      <h3>🗄️ Database Management</h3>
+      <p>Learn SQL and database management.</p>
+      <p>10 Levels</p>
+      <button class="primary-btn" data-path="database">
+        Start Learning
+      </button>
+    </article>
+    <article class="community-card">
+  <h3>🐍 Python Programming</h3>
+  <p>Learn Python from beginner to advanced.</p>
+  <p>10 Levels</p>
+  <button class="primary-btn" data-path="python">
+    Start Learning
+  </button>
+</article>
+
+    <article class="community-card">
+  <h3>🌐 Web Development</h3>
+  <p>Explore HTML, CSS and JavaScript.</p>
+  <p>10 Levels</p>
+
+  <button class="primary-btn" data-path="web-development">
+    Start Learning
+  </button>
+</article>
+        <!-- C Programming Learning Path -->
+    <article class="community-card">
+      <h3>💻 C Programming</h3>
+      <p>Master C programming from basics to advanced concepts.</p>
+      <p>10 Levels</p>
+      <button class="primary-btn" data-path="c">
+        Start Learning
+      </button>
+    </article>
+<!-- Data Structures Learning Path -->
+<article class="community-card">
+  <h3>📚 Data Structures</h3>
+  <p>Learn arrays, linked lists, stacks, queues, trees, graphs and algorithms.</p>
+  <p>10 Levels</p>
+
+  <button class="primary-btn" data-path="data-structures">
+    Start Learning
+  </button>
+</article>
+  </div>
+
+  <button class="secondary-btn" id="backFromLearningPaths">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- STUDENT DEVELOPMENT JOURNEY -->
+
+<section class="section" id="studentJourneySection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">BUILD YOUR FUTURE</p>
+      <h2>🎓 Student Development Journey</h2>
+      <p>From Beginner to Industry-Ready Professional.</p>
+    </div>
+  </div>
+
+  <article class="community-card">
+    <h3>💛 Welcome to Your Growth Journey!</h3>
+    <p>
+      Whether you are a B.Tech student or pursuing a degree,
+      QuizConnect helps you develop the knowledge, skills and
+      confidence needed to build your career.
+    </p>
+  </article>
+  <!-- STUDENT PROFILE SETUP -->
+
+<article class="community-card">
+
+  <h2>👤 Build Your Student Profile</h2>
+
+  <p>
+    Tell us about yourself so QuizConnect can guide your career journey.
+    You can update these details anytime!
+  </p>
+
+  <form id="studentProfileForm">
+
+    <label for="education">Education Qualification</label>
+    <select id="education" required>
+      <option value="">Select qualification</option>
+      <option>B.Tech</option>
+      <option>B.E</option>
+      <option>BCA</option>
+      <option>B.Sc</option>
+      <option>B.Com</option>
+      <option>BBA</option>
+      <option>BA</option>
+      <option>MCA</option>
+      <option>M.Sc</option>
+      <option>MBA</option>
+      <option>Other</option>
+    </select>
+
+    <label for="studyYear">Current Year of Study</label>
+    <select id="studyYear" required>
+      <option value="">Select year</option>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+      <option>4th Year</option>
+      <option>Graduated</option>
+    </select>
+
+    <label for="careerInterest">Area of Interest</label>
+    <select id="careerInterest" required>
+      <option value="">Select your interest</option>
+      <option>Technical</option>
+      <option>Non-Technical</option>
+      <option>Both</option>
+      <option>Not Sure Yet</option>
+    </select>
+
+    <label for="careerGoal">Target Career Role</label>
+    <input
+      type="text"
+      id="careerGoal"
+      placeholder="Example: Software Developer, Accountant, Designer"
+      required
+    >
+
+    <label for="skillLevel">Current Skill Level</label>
+    <select id="skillLevel" required>
+      <option value="">Select skill level</option>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+
+    <button type="submit" class="primary-btn">
+      💾 Save My Profile
+    </button>
+
+  </form>
+
+  <p id="profileMessage"></p>
+
+</article>
+
+  <div class="community-grid">
+
+    
+
+    <article class="community-card">
+      <h3>💻 Practice & Build Projects</h3>
+      <p>Improve your practical knowledge through assignments and projects.</p>
+    </article>
+
+    <article class="community-card">
+      <h3>🗣️ Improve Professional Skills</h3>
+      <p>Build communication, teamwork and problem-solving abilities.</p>
+    </article>
+
+    <article class="community-card">
+      <h3>📄 Build Your Resume</h3>
+      <p>Create a professional resume and showcase your skills and projects.</p>
+    </article>
+
+    <article class="community-card">
+      <h3>💼 Explore Opportunities</h3>
+      <p>Discover internships and suitable job opportunities.</p>
+    </article>
+
+    <article class="community-card">
+      <h3>🎯 Prepare for Your Career</h3>
+      <p>Get ready for interviews and your professional journey.</p>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromStudentJourney">
+    ← Back to Home
+  </button>
+
+</section>
+<article class="community-card">
+  <h3>🚀 Start Job-Ready Course</h3>
+  <p>
+    Develop technical and non-technical skills through
+    professional lessons, practical assignments, coding
+    challenges and industry-oriented quizzes.
+  </p>
+
+  <button class="primary-btn" id="startJobReadyHubBtn">
+    Explore Courses →
+  </button>
+</article>
+<!-- LEARN NEW SKILLS SECTION -->
+<section class="section" id="learnNewSkillsSection" hidden>
+
+  <p class="eyebrow">GROW YOUR KNOWLEDGE</p>
+  <h2>📚 Learn New Skills</h2>
+  <p>Choose your interests and start learning from beginner level.</p>
+
+  <h3>💻 Technical Skills</h3>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+  <h3>Programming</h3>
+  <p>C, C++, Java, Python</p>
+
+  <button class="secondary-btn" id="programmingExploreBtn">
+    Explore →
+  </button>
+</article>
+    <article class="community-card">
+      <h3>Web Development</h3>
+      <p>HTML, CSS, JavaScript</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Database Management</h3>
+      <p>SQL, DBMS</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Data Structures & Algorithms</h3>
+      <p>Problem-solving and algorithms</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>AI & Machine Learning</h3>
+      <p>Artificial Intelligence and ML</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Cybersecurity & Cloud</h3>
+      <p>Security fundamentals and cloud computing</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+  </div>
+
+  <h3>🌟 Non-Technical Skills</h3>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>Accounting & Finance</h3>
+      <p>Financial knowledge and accounting basics</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Business Management</h3>
+      <p>Management and entrepreneurship</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Digital Marketing</h3>
+      <p>Marketing and social media skills</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Graphic Design</h3>
+      <p>Creative thinking and design</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Communication & Leadership</h3>
+      <p>Speaking, teamwork and leadership</p>
+      <button class="secondary-btn">Explore</button>
+    </article>
+
+  </div>
+<button class="secondary-btn" id="backFromLearnNewSkills">
+  ← Back to Student Journey
+</button>
+
+</section>
+
+<!-- PROGRAMMING LEARNING SECTION -->
+
+<section class="section" id="programmingSection" hidden>
+
+  <p class="eyebrow">START YOUR CODING JOURNEY</p>
+  <h2>💻 Programming Languages</h2>
+
+  <p>Choose a language and begin learning from the basics!</p>
+
+  <div class="community-grid">
+
+<article class="community-card">
+  <h3>🔵 C Programming</h3>
+  <p>Learn programming fundamentals, variables, loops and functions.</p>
+  <button class="primary-btn" id="startCLearningBtn">
+  Start Learning →
+</button>
+</article>
+
+<article class="community-card">
+  <h3>🟣 C++ Programming</h3>
+  <p>Explore object-oriented programming and problem-solving.</p>
+  <button class="secondary-btn">Start Learning →</button>
+</article>
+
+<article class="community-card">
+  <h3>☕ Java Programming</h3>
+  <p>Learn Java basics, OOP concepts and application development.</p>
+  <button class="secondary-btn">Start Learning →</button>
+</article>
+
+<article class="community-card">
+  <h3>🐍 Python Programming</h3>
+  <p>Start with Python syntax, data types, loops and functions.</p>
+  <button class="secondary-btn">Start Learning →</button>
+</article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromProgramming">
+    ← Back to Learn New Skills
+  </button>
+
+</section>
+
+<!-- C PROGRAMMING LEARNING SECTION -->
+
+<section class="section" id="cLearningSection" hidden>
+
+  <p class="eyebrow">YOUR C PROGRAMMING JOURNEY</p>
+
+  <h2>🔵 Learn C Programming</h2>
+
+  <p>Start from zero and become confident in C programming!</p>
+
+  <article class="community-card">
+    <h3>🎯 Your Learning Path</h3>
+    <p>Complete all 10 levels to strengthen your C programming skills.</p>
+    <p>Each level includes explanations, examples and practice questions.</p>
+  </article>
+
+  <h3>📚 C Programming – 10 Levels</h3>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>Level 1</h3>
+      <p>Introduction to C Programming</p>
+      <button class="primary-btn">Start Level 1</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 2</h3>
+      <p>Variables and Data Types</p>
+      <button class="secondary-btn">Start Level 2</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 3</h3>
+      <p>Operators and Expressions</p>
+      <button class="secondary-btn">Start Level 3</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 4</h3>
+      <p>Conditional Statements</p>
+      <button class="secondary-btn">Start Level 4</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 5</h3>
+      <p>Loops</p>
+      <button class="secondary-btn">Start Level 5</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 6</h3>
+      <p>Functions</p>
+      <button class="secondary-btn">Start Level 6</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 7</h3>
+      <p>Arrays and Strings</p>
+      <button class="secondary-btn">Start Level 7</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 8</h3>
+      <p>Pointers</p>
+      <button class="secondary-btn">Start Level 8</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 9</h3>
+      <p>Structures and Unions</p>
+      <button class="secondary-btn">Start Level 9</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 10</h3>
+      <p>Mini Project</p>
+      <button class="secondary-btn">Start Level 10</button>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromCLearning">
+    ← Back to Programming Languages
+  </button>
+
+</section>
+<!-- JOB-READY COURSE HUB -->
+
+<section class="section" id="cJobReadySection" hidden>
+
+  <p class="eyebrow">BUILD INDUSTRY-READY SKILLS</p>
+
+  <h2>🚀 Job-Ready Learning Hub</h2>
+
+  <p>
+    Learn professional skills, practise real-world tasks
+    and prepare for your dream career.
+  </p>
+
+  <article class="community-card">
+    <h3>🎯 Your Career Journey Starts Here!</h3>
+    <p>
+      Choose technical or non-technical courses.
+      Start from beginner level and gradually develop
+      the skills required for professional careers.
+    </p>
+  </article>
+
+  <!-- TECHNICAL COURSES -->
+
+  <h3 id="technicalCoursesHeading">💻 Technical Job-Ready Courses</h3>
+<div class="community-grid" id="technicalCoursesGrid">
+
+    <article class="community-card">
+      <h3>💻 C Programming</h3>
+      <p>Programming fundamentals, memory management and projects.</p>
+      <button class="primary-btn" id="openCJobCourseBtn">Explore Course →</button>
+    </article>
+
+    <article class="community-card">
+      <h3>⚡ C++ Programming</h3>
+      <p>OOP, STL, algorithms and problem-solving.</p>
+      <button class="secondary-btn" data-job-course="cpp">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>☕ Java Programming</h3>
+      <p>Core Java, OOP, collections and application development.</p>
+      <button class="secondary-btn" data-job-course="java">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🐍 Python Programming</h3>
+      <p>Python fundamentals, automation and practical projects.</p>
+      <button class="secondary-btn" data-job-course="python">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🌐 HTML</h3>
+      <p>Build professional web page structures.</p>
+      <button class="secondary-btn" data-job-course="html">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🎨 CSS</h3>
+      <p>Responsive layouts, styling and modern web design.</p>
+      <button class="secondary-btn" data-job-course="css">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>✨ JavaScript</h3>
+      <p>Interactive websites and dynamic programming.</p>
+      <button class="secondary-btn" data-job-course="javascript">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🌍 Full Stack Web Development</h3>
+      <p>Frontend, backend, databases and deployment.</p>
+      <button class="secondary-btn" data-job-course="fullstack">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🗄️ SQL & Database Management</h3>
+      <p>SQL queries, database design and management.</p>
+      <button class="secondary-btn" data-job-course="sql">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🧠 Data Structures & Algorithms</h3>
+      <p>Problem-solving and technical interview preparation.</p>
+      <button class="secondary-btn" data-job-course="dsa">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🤖 AI & Machine Learning</h3>
+      <button class="secondary-btn" data-job-course="aiml">
+  Explore Course →
+</button>
+     
+    </article>
+
+    <article class="community-card">
+      <h3>☁️ Cloud Computing</h3>
+      <p>Cloud platforms, deployment and infrastructure basics.</p>
+      <button class="secondary-btn" data-job-course="cloud">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🔐 Cybersecurity</h3>
+      <p>Network security, ethical practices and protection fundamentals.</p>
+      <button class="secondary-btn" data-job-course="cybersecurity">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🔧 Git & GitHub</h3>
+      <p>Version control, collaboration and project management.</p>
+      <button class="secondary-btn" data-job-course="git">
+  Explore Course →
+</button>
+    </article>
+
+  </div>
+
+  <!-- NON-TECHNICAL COURSES -->
+
+  <h3 id="nonTechnicalCoursesHeading">🌟 Non-Technical Job-Ready Courses</h3>
+<div class="community-grid" id="nonTechnicalCoursesGrid">
+
+    <article class="community-card">
+      <h3>💰 Accounting & Finance</h3>
+      <p>Accounting basics, financial statements and budgeting.</p>
+    <button class="secondary-btn" data-job-course="accounting">
+  Explore Course →
+</button>
+
+    </article>
+
+    <article class="community-card">
+      <h3>📊 Business Management</h3>
+      <p>Business operations, planning and management skills.</p>
+    <button class="secondary-btn" data-job-course="business">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>📱 Digital Marketing</h3>
+      <p>SEO, social media, content and online marketing.</p>
+      <button class="secondary-btn" data-job-course="marketing">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🗣️ Communication Skills</h3>
+      <p>Speaking, writing, presentation and workplace communication.</p>
+      <button class="secondary-btn" data-job-course="communication">
+  Explore Course →
+</button>
+
+    </article>
+
+    <article class="community-card">
+      <h3>👥 Leadership & Teamwork</h3>
+      <p>Team collaboration, leadership and professional behaviour.</p>
+      <button class="secondary-btn" data-job-course="leadership">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🎨 Graphic Design</h3>
+      <p>Visual design, creative thinking and design tools.</p>
+      <button class="secondary-btn" data-job-course="design">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🚀 Entrepreneurship</h3>
+      <p>Startup fundamentals, business ideas and innovation.</p>
+     <button class="secondary-btn" data-job-course="entrepreneurship">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>🧮 Aptitude & Logical Reasoning</h3>
+      <p>Quantitative aptitude, reasoning and placement preparation.</p>
+      <button class="secondary-btn" data-job-course="aptitude">
+  Explore Course →
+</button>
+    </article>
+
+    <article class="community-card">
+      <h3>📈 Analytical & Problem-Solving Skills</h3>
+      <p>Critical thinking, decision-making and analytical skills.</p>
+      <button class="secondary-btn" data-job-course="analytical">
+  Explore Course →
+</button>
+    </article>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromCJobReady">
+    ← Back
+  </button>
+  <!-- JOB-READY PRACTICE TEST AREA -->
+<div id="jobReadyCourseView" hidden>
+
+  <h2 id="jobReadyCourseTitle"></h2>
+
+  <p id="jobReadyCourseDescription"></p>
+
+  <div id="jobReadyPracticeIntro">
+    <h3>📝 Practice Test</h3>
+    <p>10 Multiple Choice Questions</p>
+    <p>Total Marks: 10</p>
+    <button class="primary-btn" id="startJobReadyTestBtn">
+      Start Practice Test →
+    </button>
+  </div>
+
+  <div id="jobReadyTestArea" hidden>
+    <div id="jobReadyQuestionProgress"></div>
+
+    <div id="jobReadyQuestionsContainer"></div>
+
+    <button class="primary-btn" id="submitJobReadyTestBtn">
+      Submit Test
+    </button>
+  </div>
+
+  <div id="jobReadyTestResult" hidden>
+    <h3>🎉 Practice Test Result</h3>
+    <p id="jobReadyTestScore"></p>
+    <p id="jobReadyTestPercentage"></p>
+
+    <div id="jobReadyAnswerReview"></div>
+
+    <button class="primary-btn" id="retakeJobReadyTestBtn">
+      Retake Test
+    </button>
+  </div>
+
+  <button class="secondary-btn" id="backToJobReadyCourses">
+    ← Back to All Courses
+  </button>
+
+</div>
+
+</section>
+<!-- C PROGRAMMING - JOB READY COURSE -->
+
+<section class="section" id="cJobCourseSection" hidden>
+
+  <p class="eyebrow">BUILD INDUSTRY-READY SKILLS</p>
+
+  <h2>💻 C Programming – Job Ready Course</h2>
+
+  <p>
+    Learn practical programming, solve real-world problems
+    and prepare for technical interviews.
+  </p>
+
+  <article class="community-card">
+    <h3>🎯 Your Career Goal</h3>
+    <p>Become confident in C programming through practical learning.</p>
+    <p>Complete all 10 levels, assignments and projects.</p>
+  </article>
+
+  <h3>💻 Professional Learning Path – 10 Levels</h3>
+
+  <div class="community-grid">
+
+    <article class="community-card">
+      <h3>Level 1</h3>
+      <h4>C Fundamentals & Environment Setup</h4>
+      <p>Write, compile and execute your first C programs.</p>
+      <button class="primary-btn" data-c-job-level="1">Start Level 1</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 2</h3>
+      <h4>Variables, Data Types & Memory</h4>
+      <p>Understand data storage and memory basics.</p>
+      <button class="primary-btn" data-c-job-level="2">Start Level 2</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 3</h3>
+      <h4>Operators & Problem-Solving</h4>
+      <p>Develop logical thinking through coding problems.</p>
+      <button class="primary-btn" data-c-job-level="3">Start Level 3</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 4</h3>
+      <h4>Conditional Statements</h4>
+      <p>Build decision-making programs.</p>
+      <button class="primary-btn" data-c-job-level="4">Start Level 4</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 5</h3>
+      <h4>Loops & Coding Challenges</h4>
+      <p>Solve repetitive programming problems.</p>
+      <button class="primary-btn" data-c-job-level="5">Start Level 5</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 6</h3>
+      <h4>Functions & Modular Programming</h4>
+      <p>Write reusable and structured programs.</p>
+      <button class="primary-btn" data-c-job-level="6">Start Level 6</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 7</h3>
+      <h4>Arrays & Strings</h4>
+      <p>Practice common technical interview problems.</p>
+      <button class="primary-btn" data-c-job-level="7">Start Level 7</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 8</h3>
+      <h4>Pointers & Dynamic Memory</h4>
+      <p>Understand memory management in C.</p>
+      <button class="primary-btn" data-c-job-level="8">Start Level 8</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 9</h3>
+      <h4>Structures, File Handling & Debugging</h4>
+      <p>Build practical applications and debug errors.</p>
+      <button class="primary-btn" data-c-job-level="9">Start Level 9</button>
+    </article>
+
+    <article class="community-card">
+      <h3>Level 10</h3>
+      <h4>Industry-Style Projects</h4>
+      <p>Build projects to demonstrate your programming skills.</p>
+      <button class="primary-btn" data-c-job-level="10">Start Level 10</button>
+    </article>
+
+  </div>
+  <!-- C JOB-READY LEVEL CONTENT -->
+
+  <div id="cJobLevelContent" hidden>
+
+    <h2 id="cJobLevelTitle"></h2>
+
+    <div id="cJobLevelLessons"></div>
+
+    <button class="secondary-btn" id="backToCJobLevels">
+      ← Back to C Programming Levels
+    </button>
+
+  </div>
+  <button class="secondary-btn" id="backFromCJobCourse">
+    ← Back to Job-Ready Courses
+  </button>
+
+</section>
+
+<!-- JAVASCRIPT LEARNING LEVELS -->
+
+<section class="section" id="javascriptLevelsSection" hidden>
+
+  <div class="section-heading">
+    <div>
+  <p class="eyebrow" id="learningQuizLabel">
+    JAVASCRIPT LEARNING PATH
+  </p>
+  <h2 id="learningQuizTitle">JavaScript Level Quiz</h2>
+</div>
+  </div>
+
+  <div class="community-grid" id="javascriptLevelsContainer">
+
+  </div>
+
+  <button class="secondary-btn" id="backToLearningPaths">
+    ← Back to Learning Paths
+  </button>
+
+</section>
+
+<!-- REUSABLE JAVASCRIPT LEARNING MODULE -->
+
+<section class="section" id="learningModuleSection" hidden>
+
+  <p class="eyebrow" id="learningLevelLabel">JAVASCRIPT • LEVEL 1</p>
+
+  <h2 id="learningLevelTitle">Introduction to JavaScript</h2>
+
+  <div id="learningContent">
+    <p>Welcome to your JavaScript learning journey!</p>
+  </div>
+
+  <button class="primary-btn" id="startLearningQuizBtn">
+    📝 Start Level Quiz
+  </button>
+
+  <br><br>
+
+  <button class="secondary-btn" id="backToJavascriptLevels">
+    ← Back to Levels
+  </button>
+
+</section>
+<!-- JAVASCRIPT LEARNING QUIZ -->
+
+<section class="quiz-section" id="learningQuizSection" hidden>
+
+  <div class="quiz-top">
+    <div>
+      <p class="eyebrow" id="learningPathLabel">JAVASCRIPT LEARNING PATH</p>
+<h2 id="learningPathTitle">💛 JavaScript – 10 Levels</h2>
+    </div>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="learningQuizTimer">10:00</h2>
+    </div>
+  </div>
+
+  <p id="learningQuestionProgress"></p>
+  <h3 id="learningQuestionText"></h3>
+
+  <div id="learningAnswerOptions"></div>
+
+  <div class="quiz-navigation">
+
+    <button class="secondary-btn" id="learningPreviousBtn">
+      ← Previous
+    </button>
+
+    <button class="primary-btn" id="learningNextBtn">
+      Next →
+    </button>
+
+    <button class="submit-btn" id="learningSubmitBtn">
+      Submit Quiz
+    </button>
+
+  </div>
+
+  <div id="learningQuizResult" hidden>
+    <h2>Quiz Completed!</h2>
+    <h3 id="learningScoreText"></h3>
+
+    <button class="secondary-btn" id="learningReviewBtn">
+      📋 Review Answers
+    </button>
+  </div>
+
+  <div class="learning-quiz-back">
+  <button class="secondary-btn" id="learningQuizBackBtn">
+    ← Back to Learning Path
+  </button>
+</div>
+
+</section>
+<!-- ONLINE EXAMINATION -->
+
+<section class="section" id="examinationSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+      <h2>📝 Online Examination</h2>
+      <p>Assess your knowledge and track your performance!</p>
+    </div>
+  </div>
+
+  <!-- JAVA EXAMINATION -->
+  <div class="community-card">
+
+    <h3>☕ Java Examination</h3>
+    <p><strong>Subject:</strong> Java</p>
+
+    <ul>
+      <li>Total Questions: 50</li>
+      <li>Duration: 60 Minutes</li>
+      <li>Eligibility: Complete at least 10 qualifying quizzes with 3/5 or above in each.</li>
+      <li>Each question carries equal marks.</li>
+      <li>Certificate for 45/50 or above.</li>
+      <li>Three tab switches automatically submit the examination.</li>
+      <li>Progress and remaining time are saved.</li>
+    </ul>
+
+    <button class="primary-btn" id="startExaminationBtn">
+      🚀 Start Java Examination
+    </button>
+
+  </div>
+
+  <!-- PYTHON EXAMINATION -->
+  <div class="community-card">
+
+    <h3>🐍 Python Programming Examination</h3>
+    <p><strong>Subject:</strong> Python</p>
+
+    <ul>
+      <li>Total Questions: 50</li>
+      <li>Duration: 60 Minutes</li>
+      <li>Eligibility: Complete at least 10 qualifying quizzes with 3/5 or above in each.</li>
+      <li>Each question carries equal marks.</li>
+      <li>Certificate for 45/50 or above.</li>
+      <li>Three tab switches automatically submit the examination.</li>
+      <li>Progress and remaining time are saved.</li>
+    </ul>
+
+    <button class="primary-btn" id="startPythonExaminationBtn">
+      🚀 Start Python Examination
+    </button>
+
+  </div>
+
+  <!-- C PROGRAMMING EXAMINATION -->
+  <div class="community-card">
+
+    <h3>💻 C Programming Examination</h3>
+    <p><strong>Subject:</strong> C Programming</p>
+
+    <ul>
+      <li>Total Questions: 50</li>
+      <li>Duration: 60 Minutes</li>
+      <li>Eligibility: Complete at least 10 qualifying quizzes with 3/5 or above in each.</li>
+      <li>Each question carries equal marks.</li>
+      <li>Certificate for 45/50 or above.</li>
+      <li>Three tab switches automatically submit the examination.</li>
+      <li>Progress and remaining time are saved.</li>
+    </ul>
+
+    <button class="primary-btn" id="startCExaminationBtn">
+      🚀 Start C Programming Examination
+    </button>
+
+  </div>
+
+  <!-- DATA STRUCTURES EXAMINATION -->
+  <div class="community-card">
+
+    <h3>📚 Data Structures Examination</h3>
+    <p><strong>Subject:</strong> Data Structures</p>
+
+    <ul>
+      <li>Total Questions: 50</li>
+      <li>Duration: 60 Minutes</li>
+      <li>Eligibility: Complete at least 10 qualifying quizzes with 3/5 or above in each.</li>
+      <li>Each question carries equal marks.</li>
+      <li>Certificate for 45/50 or above.</li>
+      <li>Three tab switches automatically submit the examination.</li>
+      <li>Progress and remaining time are saved.</li>
+    </ul>
+
+    <button class="primary-btn" id="startDataStructuresExaminationBtn">
+      🚀 Start Data Structures Examination
+    </button>
+
+  </div>
+  <!-- WEB DEVELOPMENT EXAMINATION -->
+  <div class="community-card">
+
+    <h3>🌐 Web Development Examination</h3>
+    <p><strong>Subject:</strong> Web Development</p>
+
+    <ul>
+      <li>Total Questions: 50</li>
+      <li>Duration: 60 Minutes</li>
+      <li>Eligibility: Complete at least 10 qualifying quizzes with 3/5 or above in each.</li>
+      <li>Each question carries equal marks.</li>
+      <li>Certificate for 45/50 or above.</li>
+      <li>Three tab switches automatically submit the examination.</li>
+      <li>Progress and remaining time are saved.</li>
+    </ul>
+
+    <button class="primary-btn" id="startWebDevelopmentExaminationBtn">
+      🚀 Start Web Development Examination
+    </button>
+
+  </div>
+  <!-- BACK TO HOME -->
+  <button class="secondary-btn" id="backFromExamination">
+    ← Back to Home
+  </button>
+
+</section>
+
+<!-- JAVA EXAMINATION SCREEN -->
+
+<section class="quiz-section" id="examinationQuizSection" hidden>
+
+  <div class="quiz-top">
+    <div>
+      <p class="eyebrow">JAVA EXAMINATION</p>
+      <h2>Online Examination</h2>
+    </div>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="examinationTimer">60:00</h2>
+    </div>
+    </div>
+
+  <!-- ALL 50 EXAMINATION QUESTIONS -->
+  <div id="examinationQuestionsContainer"></div>
+
+  <!-- EXAMINATION RESULT -->
+  <div id="examinationResult" hidden></div>
+
+  <button class="secondary-btn" id="exitExaminationBtn">
+    ← Back to Instructions
+  </button>
+
+  <div class="quiz-navigation">
+    <button class="submit-btn" id="examinationSubmitBtn">
+      Submit Examination
+    </button>
+  </div>
+
+</section>
+<!-- PYTHON EXAMINATION SCREEN -->
+
+<section class="quiz-section" id="pythonExaminationQuizSection" hidden>
+
+  <div class="quiz-top">
+    <div>
+      <p class="eyebrow">PYTHON EXAMINATION</p>
+      <h2>Python Online Examination</h2>
+    </div>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="pythonExaminationTimer">60:00</h2>
+    </div>
+  </div>
+
+  <!-- ALL 50 PYTHON EXAMINATION QUESTIONS -->
+  <div id="pythonExaminationQuestionsContainer"></div>
+
+  <!-- PYTHON EXAMINATION RESULT -->
+  <div id="pythonExaminationResult" hidden></div>
+
+  <button class="secondary-btn" id="pythonExitExaminationBtn">
+    ← Back to Instructions
+  </button>
+
+  <div class="quiz-navigation">
+    <button class="submit-btn" id="pythonExaminationSubmitBtn">
+      Submit Python Examination
+    </button>
+  </div>
+
+</section>
+<!-- C PROGRAMMING EXAMINATION SCREEN -->
+
+<section class="quiz-section" id="cExaminationQuizSection" hidden>
+
+  <div class="quiz-top">
+    <div>
+      <p class="eyebrow">C PROGRAMMING EXAMINATION</p>
+      <h2>C Programming Online Examination</h2>
+    </div>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="cExaminationTimer">60:00</h2>
+    </div>
+  </div>
+
+  <!-- ALL 50 C EXAMINATION QUESTIONS -->
+  <div id="cExaminationQuestionsContainer"></div>
+
+  <!-- C EXAMINATION RESULT -->
+  <div id="cExaminationResult" hidden></div>
+
+  <button class="secondary-btn" id="cExitExaminationBtn">
+    ← Back to Instructions
+  </button>
+
+  <div class="quiz-navigation">
+    <button class="submit-btn" id="cExaminationSubmitBtn">
+      Submit C Examination
+    </button>
+  </div>
+
+</section>
+<!-- DATA STRUCTURES EXAMINATION SCREEN -->
+
+<section class="quiz-section" id="dataStructuresExaminationQuizSection" hidden>
+
+  <div class="quiz-top">
+    <div>
+      <p class="eyebrow">DATA STRUCTURES EXAMINATION</p>
+      <h2>Data Structures Online Examination</h2>
+    </div>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="dataStructuresExaminationTimer">60:00</h2>
+    </div>
+  </div>
+
+  <!-- ALL 50 DATA STRUCTURES QUESTIONS -->
+  <div id="dataStructuresExaminationQuestionsContainer"></div>
+
+  <!-- EXAMINATION RESULT -->
+  <div id="dataStructuresExaminationResult" hidden></div>
+
+  <button class="secondary-btn" id="dataStructuresExitExaminationBtn">
+    ← Back to Instructions
+  </button>
+
+  <div class="quiz-navigation">
+    <button class="submit-btn" id="dataStructuresExaminationSubmitBtn">
+      Submit Data Structures Examination
+    </button>
+  </div>
+
+</section>
+<!-- WEB DEVELOPMENT EXAMINATION SCREEN -->
+
+<section class="quiz-section" id="webDevelopmentExaminationQuizSection" hidden>
+
+  <div class="quiz-top">
+    <div>
+      <p class="eyebrow">WEB DEVELOPMENT EXAMINATION</p>
+      <h2>Web Development Online Examination</h2>
+    </div>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="webDevelopmentExaminationTimer">60:00</h2>
+    </div>
+  </div>
+
+  <!-- ALL 50 WEB DEVELOPMENT QUESTIONS -->
+  <div id="webDevelopmentExaminationQuestionsContainer"></div>
+
+  <!-- EXAMINATION RESULT -->
+  <div id="webDevelopmentExaminationResult" hidden></div>
+
+  <button class="secondary-btn" id="webDevelopmentExitExaminationBtn">
+    ← Back to Instructions
+  </button>
+
+  <div class="quiz-navigation">
+    <button class="submit-btn" id="webDevelopmentExaminationSubmitBtn">
+      Submit Web Development Examination
+    </button>
+  </div>
+
+</section>
+<!-- PROFESSIONAL CERTIFICATE SECTION -->
+
+<section class="section" id="certificateSection" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">QUIZCONNECT ACHIEVEMENTS</p>
+      <h2>🏆 My Examination Certificate</h2>
+      <p>Celebrate your examination success!</p>
+    </div>
+  </div>
+
+  <div class="community-card" id="certificateEligibility">
+
+    <p id="certificateMessage">
+      Complete your examination with at least 45 out of 50 marks to earn your certificate.
+    </p>
+
+    <!-- MY CERTIFICATES GALLERY -->
+<div id="certificateList"></div>
+
+  </div>
+
+  <button class="secondary-btn" id="backFromCertificate">
+    ← Back to Home
+  </button>
+
+</section>
+<!-- QUIZ SECTION -->
+<section class="quiz-section" id="quizSection" hidden>
+
+  <div class="quiz-top">
+    <h2 id="quizTitle">Quiz</h2>
+
+    <div class="timer-box">
+      <p>Time Remaining</p>
+      <h2 id="timer">10:00</h2>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <p id="questionProgress"></p>
+    <h3 id="questionText"></h3>
+    <div class="answer-options" id="answerOptions"></div>
+  </div>
+
+  <div class="quiz-navigation">
+    <button class="secondary-btn" id="previousBtn">Previous</button>
+    <button class="primary-btn" id="nextBtn">Next</button>
+    <button class="submit-btn" id="submitBtn" hidden>Submit Quiz</button>
+  </div>
+
+  <div class="result-card" id="quizResult" hidden>
+    <div id="scoreText"></div>
+    <button class="secondary-btn" id="reviewBtn">
+  📋 Review Answers
+</button>
+    <button class="primary-btn" id="homeBtn">Back to Home</button>
+  </div>
+
+</section>
+
+<!-- JAVASCRIPT LEVEL 1 QUIZ -->
+
+<section class="quiz-section" id="level1QuizSection" hidden>
+
+  <p class="eyebrow">JAVASCRIPT • LEVEL 1</p>
+  <h2 id="level1QuizTitle">Introduction to JavaScript Quiz</h2>
+
+  <div class="quiz-timer">
+    Time Left: <span id="level1QuizTimer">10:00</span>
+  </div>
+
+  <p id="level1QuestionProgress">Question 1 of 5</p>
+
+  <h3 id="level1QuestionText"></h3>
+
+  <div id="level1AnswerOptions"></div>
+
+  <div class="quiz-navigation">
+    <button id="level1PreviousBtn" class="secondary-btn">
+      Previous
+    </button>
+
+    <button id="level1NextBtn" class="primary-btn">
+      Next
+    </button>
+  </div>
+
+  <button id="level1SubmitBtn" class="primary-btn">
+    
+    Submit Quiz
+  </button>
+
+  <div id="level1QuizResult" hidden>
+    <h2>Quiz Result</h2>
+    <p id="level1ScoreText"></p>
+
+    <button id="level1ReviewBtn" class="secondary-btn">
+      Review Answers
+    </button>
+
+    <button id="level1BackBtn" class="primary-btn">
+      Back to Learning Path
+    </button>
+  </div>
+
+</section>
+
+<!-- END LEVEL 1 QUIZ -->
+  <footer>QuizConnect · Learn at your own pace.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
