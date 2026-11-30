@@ -8007,30 +8007,31 @@ async function finishPythonExamination() {
     loadPerformanceAnalytics();
   }
   // Load total quizzes attended from Supabase
-  async function loadTotalQuizzes() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
+async function loadTotalQuizzes() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
 
-    const counter = document.getElementById("totalQuizzes");
+  const counter = document.getElementById("totalQuizzes");
 
-    if (!user) {
-      counter.textContent = "0";
-      return;
-    }
-
-    const { count, error } = await supabaseClient
-      .from("quiz_completions")
-      .select("*", { count: "exact", head: true })
-      .eq("user_id", user.id);
-
-    if (error) {
-      console.error("Total quizzes error:", error.message);
-      return;
-    }
-
-    counter.textContent = count;
+  if (!user) {
+    counter.textContent = "0";
+    return;
   }
 
-  loadTotalQuizzes();
+  const { count, error } = await supabaseClient
+    .from("quiz_results")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .not("quiz_name", "ilike", "%examination%");
+
+  if (error) {
+    console.error("Total quizzes error:", error.message);
+    return;
+  }
+
+  counter.textContent = count ?? 0;
+}
+
+loadTotalQuizzes();
   // Load My Achievements
   async function loadMyAchievements() {
     const myBadges = document.getElementById("myBadges");
