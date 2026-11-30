@@ -5159,19 +5159,17 @@ async function finishPythonExamination() {
     });
 
   // REVIEW ANSWERS
+document.addEventListener("click", (event) => {
 
-  document.getElementById("cReviewAnswersBtn")
-    .addEventListener("click", () => {
+  if (event.target.id === "cReviewAnswersBtn") {
 
-      displayCReviewAnswers();
+    displayCReviewAnswers();
 
-      document.getElementById(
-        "cReviewAnswersBtn"
-      ).hidden = true;
+    event.target.hidden = true;
 
-    });
+  }
 
-}
+});
 // ==========================================
 // FINISH DATA STRUCTURES EXAMINATION
 // ==========================================
