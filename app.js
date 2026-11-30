@@ -5910,6 +5910,10 @@ async function finishPythonExamination() {
         adminButton.hidden = true;
       } else {
         adminButton.hidden = !adminData;
+        console.log("Logged-in user ID:", user.id);
+console.log("Admin data:", adminData);
+console.log("Admin error:", adminError);
+console.log("Admin button:", adminButton);
       }
 
       // Restore learning progress for all subjects
