@@ -8049,17 +8049,17 @@ loadTotalQuizzes();
       return;
     }
 
-    const { data, error } = await supabaseClient
-      .from("quiz_completions")
-      .select("completed_at")
-      .eq("user_id", user.id);
+   const { data, error } = await supabaseClient
+  .from("quiz_results")
+  .select("quiz_name, completed_at")
+  .eq("user_id", user.id)
+  .not("quiz_name", "ilike", "%examination%");
 
-    if (error) {
-      myBadges.innerHTML = "<p>Unable to load achievements.</p>";
-      console.error(error);
-      return;
-    }
-
+if (error) {
+  myBadges.innerHTML = "<p>Unable to load achievements.</p>";
+  console.error(error);
+  return;
+}
     const dates = [...new Set(
       data.map(item =>
         new Date(item.completed_at).toLocaleDateString("en-CA", {
