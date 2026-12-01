@@ -5717,7 +5717,34 @@ async function finishPythonExamination() {
     document.querySelector("main").hidden = false;
 
   });
+// Forgot Password
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
 
+if (forgotPasswordLink) {
+  forgotPasswordLink.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const email = authEmail.value.trim();
+
+    if (!email) {
+      authMessage.textContent = "Please enter your registered email first.";
+      return;
+    }
+
+    authMessage.textContent = "Sending password reset email...";
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password.html`
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
+    }
+
+    authMessage.textContent = "Password reset link sent! Check your email. 📩";
+  });
+}
 
   // Exit Java Examination
   document.getElementById("exitExaminationBtn").addEventListener("click", () => {
@@ -13505,6 +13532,7 @@ document.querySelector(".heading");</code></pre>
     };
 
     const { error } = await supabaseClient
+  
       .from("student_profiles")
       .upsert(profileData, { onConflict: "user_id" });
 
