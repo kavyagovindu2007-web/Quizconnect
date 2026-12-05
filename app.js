@@ -6119,7 +6119,7 @@ console.log("Admin button:", adminButton);
         user.user_metadata.full_name || "Student";
 
       profileEmail.textContent = user.email;
-
+await loadDailyQuestionStats(user.id);
     } else {
       authSection.hidden = false;
       document.querySelector("main").hidden = true;
