@@ -778,25 +778,72 @@ document.getElementById("myCertificateBtn")
       card.querySelector(".certificate-id").textContent =
         `Certificate ID: ${certificate.certificate_id}`;
 
-      const verificationURL =
-        new URL("verify.html", window.location.href).href +
-        "?id=" + encodeURIComponent(certificate.certificate_id);
-
+const verificationURL =
+    "https://quizconnect-qdty.onrender.com/verify.html?id=" +
+    encodeURIComponent(certificate.certificate_id);
       new QRCode(card.querySelector(".certificate-qr-code"), {
         text: verificationURL,
         width: 150,
         height: 150
       });
 
-      card.querySelector(".certificate-download-btn")
-        .addEventListener("click", () => {
+   card.querySelector(".certificate-download-btn")
+  .addEventListener("click", () => {
 
-          card.classList.add("print-target");
-          window.print();
-          card.classList.remove("print-target");
+    const printWindow = window.open("", "_blank");
 
-        });
+    if (!printWindow) {
+      alert("Please allow pop-ups to download your certificate.");
+      return;
+    }
 
+    const certificateCopy = card.cloneNode(true);
+
+    certificateCopy
+      .querySelector(".certificate-download-btn")
+      ?.remove();
+
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>QuizConnect Certificate</title>
+        <base href="${window.location.href}">
+        <link rel="stylesheet" href="${new URL("style.css", window.location.href).href}">
+        <style>
+          body {
+            background: white !important;
+            padding: 20px;
+          }
+
+          .certificate-paper {
+            display: block !important;
+            width: 100% !important;
+            max-width: 1100px !important;
+            margin: auto !important;
+            box-shadow: none !important;
+          }
+
+          @page {
+            size: A4 landscape;
+            margin: 10mm;
+          }
+        </style>
+      </head>
+      <body>
+        ${certificateCopy.outerHTML}
+      </body>
+      </html>
+    `);
+
+    printWindow.document.close();
+
+    printWindow.onload = () => {
+      printWindow.focus();
+      printWindow.print();
+    };
+
+  });
     });
 
     document.getElementById("certificateEligibility").hidden = false;
@@ -5712,7 +5759,7 @@ async function finishPythonExamination() {
     authMessage.textContent = "Login successful! 🎉";
 
     await loadJavaScriptProgress(data.user.id);
-
+await loadDailyQuestionStats(data.user.id);
     authSection.hidden = true;
     document.querySelector("main").hidden = false;
 
@@ -5905,15 +5952,116 @@ if (forgotPasswordLink) {
     }
   }
 
-  // Keep existing JavaScript progress restoration working
-  async function loadJavaScriptProgress(userId) {
+ // Load and display progress for all six learning paths
+async function loadJavaScriptProgress(userId) {
 
-    const data = await loadLearningProgress(userId, "JavaScript");
+  const subjects = [
+    { name: "JavaScript", id: "javascript" },
+    { name: "Database", id: "database" },
+    { name: "Python", id: "python" },
+    { name: "Web Development", id: "webDevelopment" },
+    { name: "C", id: "c" },
+    { name: "Data Structures", id: "dataStructures" }
+  ];
 
-    unlockedJavaScriptLevel = data
-      ? data.unlocked_level
-      : 1;
+  for (const subject of subjects) {
+
+    const data = await loadLearningProgress(
+      userId,
+      subject.name
+    );
+
+    const completedLevels = data
+      ? Math.min(Number(data.completed_levels) || 0, 10)
+      : 0;
+
+    const percentage = completedLevels * 10;
+
+    const progressText = document.getElementById(
+      subject.id + "ProgressText"
+    );
+
+    const progressFill = document.getElementById(
+      subject.id + "ProgressFill"
+    );
+
+    const completedText = document.getElementById(
+      subject.id + "CompletedLevels"
+    );
+
+    if (progressText) {
+      progressText.textContent = percentage + "%";
+    }
+
+    if (progressFill) {
+      progressFill.style.width = percentage + "%";
+    }
+
+    if (completedText) {
+      completedText.textContent =
+        completedLevels + " / 10 Levels Completed";
+    }
+
+    if (subject.name === "JavaScript") {
+      unlockedJavaScriptLevel = data
+        ? data.unlocked_level
+        : 1;
+    }
+
+    console.log(subject.name + " progress:", percentage + "%");
   }
+}
+// LOAD DAILY QUESTION STATISTICS
+async function loadDailyQuestionStats(userId) {
+
+  const { data, error } = await supabaseClient
+    .from("daily_question_attempts")
+    .select("question_date, is_correct, points")
+    .eq("user_id", userId);
+
+  if (error) {
+    console.error("Daily statistics error:", error.message);
+    return;
+  }
+
+  const attempts = data || [];
+
+  const totalQuestions = attempts.length;
+
+  const correctAnswers = attempts.filter(
+    item => item.is_correct
+  ).length;
+
+  const totalPoints = attempts.reduce(
+    (sum, item) => sum + (Number(item.points) || 0),
+    0
+  );
+
+  const participatedDays = new Set(
+    attempts.map(item => item.question_date)
+  ).size;
+
+  const accuracy = totalQuestions > 0
+    ? Math.round((correctAnswers / totalQuestions) * 100)
+    : 0;
+
+  document.getElementById("dailyTotalPoints").textContent =
+    totalPoints;
+
+  document.getElementById("dailyQuestionsAttempted").textContent =
+    totalQuestions;
+
+  document.getElementById("dailyCorrectAnswers").textContent =
+    correctAnswers;
+
+  document.getElementById("dailyDaysParticipated").textContent =
+    participatedDays;
+
+  document.getElementById("dailyAccuracy").textContent =
+    accuracy + "%";
+
+  console.log("Daily Question Statistics loaded!");
+}
   // Check whether the user is already logged in
   async function checkLoginSession() {
     const { data: { session } } = await supabaseClient.auth.getSession();
@@ -12289,24 +12437,32 @@ document.querySelector(".heading");</code></pre>
     currentLearningLevel = levelNumber;
     level = dataStructuresLevels[levelNumber - 1];
   }
-  console.log("Current subject:", currentLearningSubject);
-  console.log("Current level:", currentLearningLevel);
-  console.log("Question index:", currentQuestionIndex);
-  console.log("Selected questions:", questions);
-  const question = questions[currentQuestionIndex];
+console.log("Current subject:", currentLearningSubject);
+console.log("Current level:", currentLearningLevel);
+console.log("Question index:", currentQuestionIndex);
+console.log("Selected questions:", questions);
 
-  document.getElementById("learningQuestionProgress").textContent =
+const question = questions[currentQuestionIndex];
+
+document.getElementById("learningQuestionProgress").textContent =
     `Question ${currentQuestionIndex + 1} of ${questions.length}`;
 
-  document.getElementById("learningQuestionText").textContent =
+// Update learning quiz progress bar
+const progressPercentage =
+    ((currentQuestionIndex + 1) / questions.length) * 100;
+
+document.getElementById("learningProgressFill").style.width =
+    `${progressPercentage}%`;
+
+document.getElementById("learningQuestionText").textContent =
     question.question;
 
-  const optionsContainer =
+const optionsContainer =
     document.getElementById("learningAnswerOptions");
 
-  optionsContainer.innerHTML = "";
+optionsContainer.innerHTML = "";
 
-  question.options.forEach((option, index) => {
+question.options.forEach((option, index) => {
 
     const button = document.createElement("button");
 
@@ -12314,20 +12470,19 @@ document.querySelector(".heading");</code></pre>
     button.textContent = option;
 
     if (learningSelectedAnswers[currentQuestionIndex] === index) {
-      button.classList.add("selected");
+        button.classList.add("selected");
     }
 
     button.addEventListener("click", () => {
 
-      learningSelectedAnswers[currentQuestionIndex] = index;
+        learningSelectedAnswers[currentQuestionIndex] = index;
 
-      displayLearningQuestion();
+        displayLearningQuestion();
 
     });
 
     optionsContainer.appendChild(button);
-  });
-
+});
   document.getElementById("learningPreviousBtn").disabled =
     currentQuestionIndex === 0;
 
@@ -12390,7 +12545,12 @@ document.querySelector(".heading");</code></pre>
 
     document.getElementById("learningQuestionProgress").textContent =
       `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+// Update learning quiz progress bar
+const progressPercentage =
+  ((currentQuestionIndex + 1) / questions.length) * 100;
 
+document.getElementById("learningProgressFill").style.width =
+  `${progressPercentage}%`;
     document.getElementById("learningQuestionText").textContent =
       question.question;
 
@@ -12615,15 +12775,22 @@ document.querySelector(".heading");</code></pre>
         );
       }
     }
+// Save progress
+if (passed) {
+  await saveLearningProgress(
+    currentLearningSubject,
+    currentLevel,
+    unlockedLevels[currentLearningSubject]
+  );
 
-    // Save progress
-    if (passed) {
-      await saveLearningProgress(
-        currentLearningSubject,
-        currentLevel,
-        unlockedLevels[currentLearningSubject]
-      );
-    }
+ // Refresh all learning path progress cards
+const { data: { user } } =
+  await supabaseClient.auth.getUser();
+
+if (user) {
+  await loadJavaScriptProgress(user.id);
+}
+}
     // Hide questions
     document.getElementById("learningQuestionProgress").hidden = true;
     document.getElementById("learningQuestionText").hidden = true;
@@ -12663,95 +12830,144 @@ document.querySelector(".heading");</code></pre>
     resultSection.scrollIntoView({ behavior: "smooth" });
   }
   // ==========================================
-  // PART 5: REVIEW LEARNING QUIZ ANSWERS
-  // ==========================================
+// PART 5: REVIEW LEARNING QUIZ ANSWERS
+// ==========================================
 
-  document.getElementById("learningReviewBtn")
-    .addEventListener("click", () => {
+document.getElementById("learningReviewBtn")
+  .addEventListener("click", () => {
 
-      const reviewContainer =
-        document.getElementById("learningReviewContent") ||
-        document.createElement("div");
+    const reviewContainer =
+      document.getElementById("learningReviewContent") ||
+      document.createElement("div");
 
-      reviewContainer.id = "learningReviewContent";
-      reviewContainer.innerHTML = "";
+    reviewContainer.id = "learningReviewContent";
+    reviewContainer.innerHTML = "";
 
-      let questions;
+    let questions;
 
-      if (currentLearningSubject === "JavaScript") {
-        questions =
-          javascriptLevelQuestions[currentJavaScriptLevel - 1];
+    if (currentLearningSubject === "JavaScript") {
+      questions =
+        javascriptLevelQuestions[currentJavaScriptLevel - 1];
+    } else if (currentLearningSubject === "Database") {
+      questions =
+        databaseLevelQuestions[currentLearningLevel - 1];
+    } else if (currentLearningSubject === "Python") {
+      questions =
+        pythonLevelQuestions[currentLearningLevel - 1];
+    } else if (currentLearningSubject === "C") {
+      questions =
+        cLevelQuestions[currentLearningLevel - 1];
+    } else if (currentLearningSubject === "Data Structures") {
+      questions =
+        dataStructuresLevelQuestions[currentLearningLevel - 1];
+    } else if (currentLearningSubject === "Web Development") {
+      questions =
+        webDevelopmentLevelQuestions[currentLearningLevel - 1];
+    }
 
-      } else if (currentLearningSubject === "Database") {
-        questions =
-          databaseLevelQuestions[currentLearningLevel - 1];
+    if (!questions) {
+      console.error("Review questions not found.");
+      return;
+    }
+
+    // Calculate quiz performance
+    let correctCount = 0;
+
+    questions.forEach((question, index) => {
+      if (learningSelectedAnswers[index] === question.answer) {
+        correctCount++;
       }
-      else if (currentLearningSubject === "Python") {
-        questions =
-          pythonLevelQuestions[currentLearningLevel - 1];
-      }
-      else if (currentLearningSubject === "C") {
+    });
 
-        questions =
-          cLevelQuestions[currentLearningLevel - 1];
+    const totalQuestions = questions.length;
+    const wrongCount = totalQuestions - correctCount;
+    const percentage = Math.round(
+      (correctCount / totalQuestions) * 100
+    );
 
-      }
-      else if (currentLearningSubject === "Data Structures") {
+    const passed = correctCount >= 3;
 
-        questions =
-          dataStructuresLevelQuestions[currentLearningLevel - 1];
+    // Create summary card
+    const summaryCard = document.createElement("div");
+    summaryCard.className = "learning-review-summary";
 
-      }
-      else if (currentLearningSubject === "Web Development") {
+    const summaryTitle = document.createElement("h2");
+    summaryTitle.textContent = "📊 Your Quiz Performance";
 
-        questions =
-          webDevelopmentLevelQuestions[currentLearningLevel - 1];
+    const score = document.createElement("h3");
+    score.textContent =
+      `Score: ${correctCount}/${totalQuestions}`;
 
-      }
+    const percentageText = document.createElement("p");
+    percentageText.textContent =
+      `Percentage: ${percentage}%`;
 
-      questions.forEach((question, index) => {
+    const correctText = document.createElement("p");
+    correctText.textContent =
+      `✅ Correct Answers: ${correctCount}`;
 
-        const card = document.createElement("div");
-        card.className = "community-card";
+    const wrongText = document.createElement("p");
+    wrongText.textContent =
+      `❌ Wrong Answers: ${wrongCount}`;
 
-        const selectedAnswer = learningSelectedAnswers[index];
+    const resultStatus = document.createElement("h3");
+    resultStatus.textContent = passed
+      ? "🎉 Level Quiz Passed!"
+      : "💪 Keep Practicing!";
 
-        const questionTitle = document.createElement("h3");
-        questionTitle.textContent =
-          `Question ${index + 1}: ${question.question}`;
+    summaryCard.appendChild(summaryTitle);
+    summaryCard.appendChild(score);
+    summaryCard.appendChild(percentageText);
+    summaryCard.appendChild(correctText);
+    summaryCard.appendChild(wrongText);
+    summaryCard.appendChild(resultStatus);
 
-        const yourAnswer = document.createElement("p");
-        yourAnswer.textContent =
-          `Your answer: ${selectedAnswer === undefined
+    reviewContainer.appendChild(summaryCard);
+
+    // Display individual question reviews
+    questions.forEach((question, index) => {
+
+      const card = document.createElement("div");
+      card.className = "community-card";
+
+      const selectedAnswer = learningSelectedAnswers[index];
+
+      const questionTitle = document.createElement("h3");
+      questionTitle.textContent =
+        `Question ${index + 1}: ${question.question}`;
+
+      const yourAnswer = document.createElement("p");
+      yourAnswer.textContent =
+        `Your answer: ${
+          selectedAnswer === undefined
             ? "Not answered"
             : question.options[selectedAnswer]
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;")
-          }`;
+        }`;
 
-        const correctAnswer = document.createElement("p");
-        correctAnswer.textContent =
-          `Correct answer: ${question.options[question.answer]
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")}`
+      const correctAnswer = document.createElement("p");
+      correctAnswer.textContent =
+        `Correct answer: ${question.options[question.answer]}`;
 
-        const status = document.createElement("p");
-        status.textContent =
-          selectedAnswer === question.answer
-            ? "✅ Correct"
-            : "❌ Incorrect";
+    const status = document.createElement("p");
 
-        card.appendChild(questionTitle);
-        card.appendChild(yourAnswer);
-        card.appendChild(correctAnswer);
-        card.appendChild(status);
+if (selectedAnswer === question.answer) {
+    status.textContent = "✅ Correct";
+    status.className = "answer-correct";
+} else {
+    status.textContent = "❌ Incorrect";
+    status.className = "answer-incorrect";
+}
+      card.appendChild(questionTitle);
+      card.appendChild(yourAnswer);
+      card.appendChild(correctAnswer);
+      card.appendChild(status);
 
-        reviewContainer.appendChild(card);
-      });
-
-      document.getElementById("learningQuizResult")
-        .appendChild(reviewContainer);
+      reviewContainer.appendChild(card);
     });
+
+    document.getElementById("learningQuizResult")
+      .appendChild(reviewContainer);
+  });
   // ==========================================
   // PART 6: BACK TO SELECTED LEARNING PATH
   // ==========================================
@@ -17251,7 +17467,7 @@ document.querySelector(".heading");</code></pre>
           });
 
         if (saveError) throw saveError;
-
+await loadDailyQuestionStats(user.id);
         dailyAnswerSubmitted = true;
 
         if (isCorrect) {

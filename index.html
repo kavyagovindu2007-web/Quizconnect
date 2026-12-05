@@ -120,6 +120,48 @@
   <div id="streakCalendar" class="streak-calendar"></div>
 
 </article>
+<!-- DAILY CHALLENGE STATISTICS -->
+
+<article class="stat-card">
+
+  <h3>🎯 Daily Challenge Statistics</h3>
+  <p>Your daily learning achievements</p>
+
+  <div class="streak-summary">
+
+    <div>
+      <span>🏆</span>
+      <p>Total Points</p>
+      <h2 id="dailyTotalPoints">0</h2>
+    </div>
+
+    <div>
+      <span>📝</span>
+      <p>Questions Attempted</p>
+      <h2 id="dailyQuestionsAttempted">0</h2>
+    </div>
+
+    <div>
+      <span>✅</span>
+      <p>Correct Answers</p>
+      <h2 id="dailyCorrectAnswers">0</h2>
+    </div>
+
+    <div>
+      <span>📅</span>
+      <p>Days Participated</p>
+      <h2 id="dailyDaysParticipated">0</h2>
+    </div>
+
+    <div>
+      <span>📊</span>
+      <p>Accuracy</p>
+      <h2 id="dailyAccuracy">0%</h2>
+    </div>
+
+  </div>
+
+</article>
   <!-- QUIZ HISTORY -->
   <article class="stat-card quiz-history-card">
     <h3>📜 Quiz & Examination History</h3>
@@ -1177,43 +1219,7 @@
   </button>
 
 </section>
-<!-- VTU HUB -->
 
-<section class="section" id="vtuHubSection" hidden>
-
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">VTU STUDENT RESOURCE CENTRE</p>
-      <h2>🎓 VTU Hub</h2>
-      <p>Explore syllabus, notes, question papers and practice tests.</p>
-    </div>
-  </div>
-
-  <div class="community-grid">
-
-    <article class="community-card">
-      <h3>📘 2022 Scheme</h3>
-      <p>Access study resources under the VTU 2022 Scheme.</p>
-      <button class="primary-btn" id="vtu2022Btn">
-        Explore 2022 Scheme →
-      </button>
-    </article>
-
-    <article class="community-card">
-      <h3>📗 2025 Scheme</h3>
-      <p>Access study resources under the VTU 2025 Scheme.</p>
-      <button class="primary-btn" id="vtu2025Btn">
-        Explore 2025 Scheme →
-      </button>
-    </article>
-
-  </div>
-
-  <button class="secondary-btn" id="backFromVtuHub">
-    ← Back to Home
-  </button>
-
-</section>
     <!-- MY ACHIEVEMENTS -->
 
 <section class="section" id="achievementsSection" hidden>
@@ -2517,60 +2523,144 @@
 
   <div class="community-grid" id="learningPathsContainer">
 
-    <article class="community-card">
+    <!-- JavaScript -->
+
+    <article class="community-card learning-path-card">
       <h3>💛 JavaScript</h3>
       <p>Master JavaScript from beginner to advanced.</p>
-      <p>10 Levels</p>
+      <p class="path-level-count">10 Levels</p>
+
+      <div class="path-progress-info">
+        <span>Learning Progress</span>
+        <span id="javascriptProgressText">0%</span>
+      </div>
+
+      <div class="path-progress-bar">
+        <div class="path-progress-fill" id="javascriptProgressFill"></div>
+      </div>
+
+      <p id="javascriptCompletedLevels">0 / 10 Levels Completed</p>
+
       <button class="primary-btn" data-path="javascript">
         Start Learning
       </button>
     </article>
 
-    <article class="community-card">
+
+    <!-- Database Management -->
+    <article class="community-card learning-path-card">
       <h3>🗄️ Database Management</h3>
       <p>Learn SQL and database management.</p>
-      <p>10 Levels</p>
+      <p class="path-level-count">10 Levels</p>
+
+      <div class="path-progress-info">
+        <span>Learning Progress</span>
+        <span id="databaseProgressText">0%</span>
+      </div>
+
+      <div class="path-progress-bar">
+        <div class="path-progress-fill" id="databaseProgressFill"></div>
+      </div>
+
+      <p id="databaseCompletedLevels">0 / 10 Levels Completed</p>
+
       <button class="primary-btn" data-path="database">
         Start Learning
       </button>
     </article>
-    <article class="community-card">
-  <h3>🐍 Python Programming</h3>
-  <p>Learn Python from beginner to advanced.</p>
-  <p>10 Levels</p>
-  <button class="primary-btn" data-path="python">
-    Start Learning
-  </button>
-</article>
 
-    <article class="community-card">
-  <h3>🌐 Web Development</h3>
-  <p>Explore HTML, CSS and JavaScript.</p>
-  <p>10 Levels</p>
 
-  <button class="primary-btn" data-path="web-development">
-    Start Learning
-  </button>
-</article>
-        <!-- C Programming Learning Path -->
-    <article class="community-card">
+    <!-- Python Programming -->
+    <article class="community-card learning-path-card">
+      <h3>🐍 Python Programming</h3>
+      <p>Learn Python programming from basics to advanced.</p>
+      <p class="path-level-count">10 Levels</p>
+
+      <div class="path-progress-info">
+        <span>Learning Progress</span>
+        <span id="pythonProgressText">0%</span>
+      </div>
+
+      <div class="path-progress-bar">
+        <div class="path-progress-fill" id="pythonProgressFill"></div>
+      </div>
+
+      <p id="pythonCompletedLevels">0 / 10 Levels Completed</p>
+
+      <button class="primary-btn" data-path="python">
+        Start Learning
+      </button>
+    </article>
+
+
+    <!-- Web Development -->
+    <article class="community-card learning-path-card">
+      <h3>🌐 Web Development</h3>
+      <p>Explore HTML, CSS and JavaScript.</p>
+      <p class="path-level-count">10 Levels</p>
+
+      <div class="path-progress-info">
+        <span>Learning Progress</span>
+        <span id="webDevelopmentProgressText">0%</span>
+      </div>
+
+      <div class="path-progress-bar">
+        <div class="path-progress-fill" id="webDevelopmentProgressFill"></div>
+      </div>
+
+      <p id="webDevelopmentCompletedLevels">0 / 10 Levels Completed</p>
+
+      <button class="primary-btn" data-path="web-development">
+        Start Learning
+      </button>
+    </article>
+
+
+    <!-- C Programming -->
+    <article class="community-card learning-path-card">
       <h3>💻 C Programming</h3>
-      <p>Master C programming from basics to advanced concepts.</p>
-      <p>10 Levels</p>
+      <p>Build strong programming fundamentals with C.</p>
+      <p class="path-level-count">10 Levels</p>
+
+      <div class="path-progress-info">
+        <span>Learning Progress</span>
+        <span id="cProgressText">0%</span>
+      </div>
+
+      <div class="path-progress-bar">
+        <div class="path-progress-fill" id="cProgressFill"></div>
+      </div>
+
+      <p id="cCompletedLevels">0 / 10 Levels Completed</p>
+
       <button class="primary-btn" data-path="c">
         Start Learning
       </button>
     </article>
-<!-- Data Structures Learning Path -->
-<article class="community-card">
-  <h3>📚 Data Structures</h3>
-  <p>Learn arrays, linked lists, stacks, queues, trees, graphs and algorithms.</p>
-  <p>10 Levels</p>
 
-  <button class="primary-btn" data-path="data-structures">
-    Start Learning
-  </button>
-</article>
+
+    <!-- Data Structures -->
+    <article class="community-card learning-path-card">
+      <h3>📊 Data Structures</h3>
+      <p>Understand important data structures and concepts.</p>
+      <p class="path-level-count">10 Levels</p>
+
+      <div class="path-progress-info">
+        <span>Learning Progress</span>
+        <span id="dataStructuresProgressText">0%</span>
+      </div>
+
+      <div class="path-progress-bar">
+        <div class="path-progress-fill" id="dataStructuresProgressFill"></div>
+      </div>
+
+      <p id="dataStructuresCompletedLevels">0 / 10 Levels Completed</p>
+
+      <button class="primary-btn" data-path="data-structures">
+        Start Learning
+      </button>
+    </article>
+
   </div>
 
   <button class="secondary-btn" id="backFromLearningPaths">
@@ -2578,7 +2668,6 @@
   </button>
 
 </section>
-
 <!-- STUDENT DEVELOPMENT JOURNEY -->
 
 <section class="section" id="studentJourneySection" hidden>
@@ -3389,6 +3478,11 @@
   </div>
 
   <p id="learningQuestionProgress"></p>
+  <div class="learning-progress-container">
+  <div class="learning-progress-bar">
+    <div id="learningProgressFill"></div>
+  </div>
+</div>
   <h3 id="learningQuestionText"></h3>
 
   <div id="learningAnswerOptions"></div>
@@ -3409,15 +3503,23 @@
 
   </div>
 
-  <div id="learningQuizResult" hidden>
+  <div id="learningQuizResult" class="learning-result-card" hidden>
+
+    <div class="result-icon">🎉</div>
+
     <h2>Quiz Completed!</h2>
+
+    <p class="result-message">
+        Great effort! You've completed this learning level.
+    </p>
+
     <h3 id="learningScoreText"></h3>
 
     <button class="secondary-btn" id="learningReviewBtn">
-      📋 Review Answers
+        📋 Review Answers
     </button>
-  </div>
 
+</div>
   <div class="learning-quiz-back">
   <button class="secondary-btn" id="learningQuizBackBtn">
     ← Back to Learning Path
